@@ -1,0 +1,291 @@
+/* ========================================= */
+/* VARIABLES Y CONFIGURACIÓN BASE            */
+/* ========================================= */
+:root {
+  /* Fondo BLANCO para la página */
+  --page-bg: #ffffff;
+
+  /* Tarjeta: Fondo blanco + Borde Gris */
+  --card-bg: #ffffff;
+  --card-border: #e0e0e0;
+  --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  /* Colores de Marca */
+  --ColorTerciario: #433a6d;
+  --ColorFeli2: #118ab2;
+  --Blanco: #ffffff;
+
+  /* CORRECCIÓN AQUÍ: Variables con los nombres exactos que usan las clases */
+  --btnVerMas: #118AB2;
+  --btnEditar: #00796b;
+  --btnEliminar: #E86563;
+
+  /* Tipografías */
+  --font-title: 'Helvetica', Arial, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --text-primary: #4b4b4b;
+  --text-secondary: #666666;
+  --radius-card: 20px;
+}
+
+/* ========================================= */
+/* ESTRUCTURA (Flex para Footer Sticky)      */
+/* ========================================= */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--page-bg);
+  font-family: var(--font-body); /* Aseguramos fuente global */
+}
+
+.main-content {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding-top: 2rem;
+  padding-bottom: 5rem;
+  width: 100%;
+}
+
+.page {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.page-inner {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 1.5rem;
+}
+
+/* ========================================= */
+/* ENCABEZADO                                */
+/* ========================================= */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.page-title {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Botón "Subir Hecho" */
+.btn-primario {
+  background: var(--ColorTerciario);
+  color: var(--Blanco);
+  border: none;
+  padding: 0.8rem 1.8rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-title);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(66, 56, 109, 0.2);
+}
+
+.btn-primario:hover {
+  background: rgba(66, 56, 109, 0.9);
+  transform: translateY(-2px);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ========================================= */
+/* TARJETAS (Fix de Botones)                 */
+/* ========================================= */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 360px;
+  min-height: 520px; /* Un poquito más alto para asegurar espacio a los botones */
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.card-media {
+  height: 200px;
+  width: 100%;
+  background-color: #f0f0f0;
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid #eee;
+  flex-shrink: 0;
+}
+
+.card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative; /* Importante para posicionamiento */
+}
+
+/* Texto */
+.cat {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--ColorTerciario);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.card-title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--text-primary);
+  margin-bottom: 0.8rem;
+  line-height: 1.2;
+}
+
+.card-text {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+
+  /* Truncado */
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ========================================= */
+/* BOTONES DE ACCIÓN (CORREGIDO)             */
+/* ========================================= */
+.card-actions {
+  margin-top: auto; /* Empuja siempre al fondo */
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+  padding-top: 1rem;
+}
+
+/* Estilos específicos para sobreescribir Bootstrap si molesta */
+.card-actions a.btn {
+  flex: 1;
+  padding: 0.6rem 0.2rem;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  color: #fff !important; /* Forzamos color blanco del texto */
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: opacity 0.2s, transform 0.2s;
+  height: auto;
+  line-height: 1.2;
+}
+
+/* Asignación de colores corregida */
+.btn-verMas {
+  background-color: var(--btnVerMas) !important;
+}
+.btn-editar {
+  background-color: var(--btnEditar) !important;
+}
+.btn-eliminar {
+  background-color: var(--btnEliminar) !important;
+}
+
+.card-actions .btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  color: #fff;
+}
+
+/* ========================================= */
+/* PAGINACIÓN Y OTROS                        */
+/* ========================================= */
+.alert-info {
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  color: #0c5460;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.page-btn, .page-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #ddd;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.page-btn:hover, .page-dot:hover {
+  background: var(--ColorTerciario);
+  color: #fff;
+  border-color: var(--ColorTerciario);
+}
+
+.page-dot.is-active {
+  background: var(--ColorTerciario);
+  color: #fff;
+  border-color: var(--ColorTerciario);
+}

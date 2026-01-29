@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base ::html}">
+
+<th:block th:fragment="cssParticular">
+  <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome (necesario para los íconos de Qué hacemos) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" th:href="@{/css/landing.css}" />
+</th:block>
+
+<!-- CONTENIDO CENTRAL -->
+<main th:fragment="contenido" class="main-content">
+  <div class="w-100">
+    <!-- HERO -->
+    <section class="hero container text-center py-5">
+      <h1 class="mb-3 hero-title reveal">Bienvenido a Metamapa</h1>
+      <p class="lead text-muted mx-auto reveal" style="max-width: 840px;">
+        Explora, conecta y comprendé mejor tu entorno con información colaborativa.
+      </p>
+    </section>
+
+    <!-- QUIÉNES SOMOS -->
+    <section id="quienes-somos" class="reveal">
+      <div class="container text-center contenido">
+        <h2 class="section-title">Quiénes somos</h2>
+        <p class="section-text">
+          <strong>Metamapa</strong> es una comunidad abierta donde cada hecho cuenta.
+          Subí tus experiencias, explorá colecciones y participá en la construcción de un mapa vivo de información.
+        </p>
+      </div>
+    </section>
+
+    <!-- QUÉ HACEMOS -->
+    <section class="qh reveal">
+      <div class="qh__wrap container">
+        <header class="qh__header">
+          <h2>Qué hacemos</h2>
+          <p>
+            Conectamos información dispersa, le damos contexto y la ponemos al alcance de todos
+            para que puedas explorar el mundo con una mirada más clara y completa.
+          </p>
+        </header>
+
+        <div class="qh__grid">
+          <article class="qh__card">
+            <div class="qh__icon"><i class="fa-solid fa-location-dot"></i></div>
+            <h3>Mapeamos hechos</h3>
+            <p>Geolocalizamos eventos y fuentes para entender mejor qué pasa y dónde pasa.</p>
+          </article>
+
+          <article class="qh__card">
+            <div class="qh__icon"><i class="fa-solid fa-layer-group"></i></div>
+            <h3>Organizamos datos</h3>
+            <p>Etiquetas, colecciones y filtros para convertir la información en conocimiento.</p>
+          </article>
+
+          <article class="qh__card">
+            <div class="qh__icon"><i class="fa-solid fa-people-group"></i></div>
+            <h3>Comunidad abierta</h3>
+            <p>Subí hechos, proponé cambios y colaborá con otras personas en tiempo real.</p>
+          </article>
+        </div>
+      </div>
+      <span class="qh__blob"></span>
+    </section>
+
+    <!-- TODO pensar como hidratar los hechos y colecciones destacadas -->
+    <!-- HECHOS DESTACADOS -->
+    <section class="container my-5 reveal">
+      <div class="row align-items-center g-3 mb-2">
+        <div class="col-12 col-md-9">
+          <h2>Hechos destacados</h2>
+        </div>
+        <!--
+        <div class="col-12 col-md-3">
+          <a class="w-100 btn btn-primary cta-buttons" href="#" role="button">Ver más</a>
+        </div>
+        -->
+      </div>
+
+      <div id="hechosCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <!-- Primer slide -->
+          <div class="carousel-item active">
+            <div class="row g-4">
+              <div class="col-12 col-md-4">
+                <div class="card text-center h-100">
+                  <div class="card-body">
+                    <h5 class="card-title">Hecho 1</h5>
+                    <p class="card-text">Descripción breve...</p>
+                  </div>
+                  <img class="card-img-bottom" src="images/incendio.jpg" alt="Hecho 1">
+                </div>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <div class="card text-center h-100">
+                  <div class="card-body">
+                    <h5 class="card-title">Hecho 2</h5>
+                    <p class="card-text">Descripción breve...</p>
+                  </div>
+                  <img class="card-img-bottom" src="images/inundacion.jpg" alt="Hecho 2">
+                </div>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <div class="card text-center h-100">
+                  <div class="card-body">
+                    <h5 class="card-title">Hecho 3</h5>
+                    <p class="card-text">Descripción breve...</p>
+                  </div>
+                  <img class="card-img-bottom" src="images/nieve.jpg" alt="Hecho 3">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#hechosCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#hechosCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- COLECCIONES DESTACADAS -->
+    <section class="container my-5 reveal">
+      <div class="row align-items-center g-3 mb-2">
+        <div class="col-12 col-md-9">
+          <h2>Colecciones destacadas</h2>
+        </div>
+        <div class="col-12 col-md-3">
+          <a th:href="@{/coleccion}" class="w-100 btn btn-primary cta-buttons" role="button">Ver más</a>
+        </div>
+      </div>
+
+      <div id="coleccionesCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <!-- Primer slide -->
+          <div class="carousel-item active">
+            <div class="row g-4">
+              <div class="col-12 col-md-4">
+                <div class="card text-center h-100">
+                  <div class="card-body">
+                    <h5 class="card-title">Colección 1</h5>
+                    <p class="card-text">Descripción breve...</p>
+                  </div>
+                  <img class="card-img-bottom" src="images/derrumbe.jpg" alt="Colección 1">
+                </div>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <div class="card text-center h-100">
+                  <div class="card-body">
+                    <h5 class="card-title">Colección 2</h5>
+                    <p class="card-text">Descripción breve...</p>
+                  </div>
+                  <img class="card-img-bottom" src="images/sequia.jpg" alt="Colección 2">
+                </div>
+              </div>
+
+              <div class="col-12 col-md-4">
+                <div class="card text-center h-100">
+                  <div class="card-body">
+                    <h5 class="card-title">Colección 3</h5>
+                    <p class="card-text">Descripción breve...</p>
+                  </div>
+                  <img class="card-img-bottom" src="images/tormenta.jpg" alt="Colección 3">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#coleccionesCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#coleccionesCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta reveal">
+      <div class="container">
+        <div class="row align-items-center gy-4">
+          <div class="col-12 col-lg-6">
+            <div class="cta-text">
+              <h2>Compartí tus experiencias</h2>
+              <p>Sumate a Metamapa: registrá hechos importantes, explorá colecciones destacadas y conectate con otros usuarios para entender mejor nuestro entorno.</p>
+              <div class="row g-3">
+                <div class="col-12 col-sm-6">
+                  <a th:href="@{/login}" class="w-100 cta-buttons btn btn-primary" role="button">Acceder</a>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <a th:href="@{/register}" class="w-100 cta-buttons btn btn-outline-primary" role="button">Registrate</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6">
+            <div class="cta-image h-100">
+              <img src="images/metaMapaDecorativo.png" alt="Imagen decorativa" class="img-fluid">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<th:block th:fragment="scripts">
+  <script>
+    // Fade-in al hacer scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sec = document.getElementById('quienes-somos');
+      if (!sec) return;
+
+      let raf = null;
+      const tick = () => {
+        const rect = sec.getBoundingClientRect();
+        const vh   = window.innerHeight || 1;
+
+        // progreso 0..1 mientras la sección está en viewport
+        const visible = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)));
+
+        // mueve el foco vertical: 30% → 60% (ajustá a gusto)
+        const y = 30 + visible * 30;
+
+        // setea directamente el background-position (gana a cualquier CSS normal)
+        sec.style.backgroundPosition = `center ${y}%`;
+        raf = null;
+      };
+
+      const onScroll = () => {
+        if (raf) return;
+        raf = requestAnimationFrame(tick);
+      };
+
+      tick();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+    });
+  </script>
+
+
+</th:block>
+
+</html>

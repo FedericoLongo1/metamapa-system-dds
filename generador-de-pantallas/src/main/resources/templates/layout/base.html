@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo}"></title>
+    <link rel="icon" type="image/png" href="/images/iconPestania.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <th:block th:replace="~{::cssParticular}"></th:block> <!-- Cada template pasa su css -->
+
+    <style>
+
+        /* ========================================
+   NAVBAR AUTH BUTTONS (Estilos aislados)
+   ======================================== */
+
+        /* Contenedor específico */
+        .navbar-auth-container {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-self: end;
+            margin-right: 15px;
+        }
+
+        /* Estilo base SOLO para botones de la navbar */
+        .nav-auth-btn {
+            padding: 6px 18px;
+            border-radius: 25px; /* Mismo radio que tu buscador */
+            text-decoration: none;
+            font-family: var(--font-family-inter);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            cursor: pointer;
+            line-height: normal; /* Asegura centrado vertical */
+        }
+
+        /* Botón Registrarse (Estilo solido) */
+        .nav-auth-btn-register {
+            background-color: var(--Blanco);
+            color: var(--ColorFeli1);
+            border: 2px solid var(--Blanco);
+        }
+
+        .nav-auth-btn-register:hover {
+            background-color: var(--ColorFeli2);
+            border-color: var(--ColorFeli2);
+            color: var(--Blanco);
+        }
+
+        /* Botón Iniciar Sesión (Estilo borde/ghost) */
+        .nav-auth-btn-login {
+            background-color: transparent;
+            color: var(--Blanco);
+            border: 1px solid var(--Blanco);
+        }
+
+        .nav-auth-btn-login:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: var(--Blanco);
+        }
+
+        /* ========================================
+           RESPONSIVE (Actualización)
+           ======================================== */
+        /* Agrega esto dentro de tu media query existente @media (max-width: 480px) */
+
+        @media (max-width: 480px) {
+            .navbar-auth-container {
+                gap: 5px;
+                margin-right: 5px;
+            }
+
+            .nav-auth-btn {
+                padding: 4px 10px;
+                font-size: 0.75rem;
+            }
+        }
+
+    </style>
+
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+
+<body>
+<!-- NAVBAR -->
+<header class="navbar">
+    <a th:href="@{/}">
+        <div class="logo">
+            <img src="/images/LogoMetaMapa.png" alt="MetaMapa logo">
+        </div>
+    </a>
+
+    <div class="search-container">
+        <span class="search-icon">
+            <i class="fas fa-search"></i>
+        </span>
+        <input type="text" placeholder="Buscar...">
+    </div>
+
+    <div class="navbar-auth-container" th:if="${botonesAuth}">
+        <a th:href="@{/auth/login}" class="nav-auth-btn nav-auth-btn-login">Iniciar Sesión</a>
+        <a th:href="@{/register}" class="nav-auth-btn nav-auth-btn-register">Registrarse</a>
+    </div>
+
+    <th:block th:if="${icono}">
+    <div class="user-menu">
+        <button id="userMenuBtn" class="user-btn" type="button" aria-expanded="false" aria-haspopup="true">
+            <i id="userIcon" class="fa-regular fa-user"></i>
+            <i id="barsIcon" class="fa-solid fa-bars" style="display: none;"></i>
+        </button>
+
+        <div id="userMenu" class="user-dropdown hidden" role="menu">
+            <a class="menu-item" th:href="@{/control}">Panel de control</a>
+            <a class="menu-item" th:href="@{/misHechos}">Mis hechos</a>
+            <hr class="menu-separator">
+            <form th:action="@{/logout}" method="post" style="margin: 0;">
+                <button type="submit" class="menu-item btn-link">Log out</button>
+            </form>
+        </div>
+    </div>
+    </th:block>
+
+</header>
+
+<!-- ALERTAS -->
+<div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+<div th:if="${not #strings.isEmpty(error)}" class="alert alert-danger" th:text="${error}">
+    <!-- Email o contraseña incorrectos. -->
+</div>
+
+<div th:if="${param.logout}" class="alert alert-success">
+    La sesión se cerró correctamente.
+</div>
+
+<!-- CONTENIDO CENTRAL -->
+<main class="main-content" th:replace="~{::contenido}">
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-left">
+        <div class="footer-logo">
+            <img src="/images/LogoMetaMapa.png" alt="MetaMapa logo">
+        </div>
+        <div class="footer-icons">
+            <a href="https://www.youtube.com/watch?v=ekFaaEU8Yuw"><i class="fa-solid fa-phone"></i></a>
+            <a href="#"><i class="fa-regular fa-envelope"></i></a>
+            <a href="https://www.instagram.com/"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.facebook.com/"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+    </div>
+
+    <div class="footer-right">
+        <div class="footer-links">
+            <a href="#">Preguntas frecuentes</a>
+            <a href="#">Acuerdo privacidad</a>
+            <a href="#">Ver legales</a>
+            <a href="#">Contacto</a>
+        </div>
+        <div id="footer-line"></div>
+    </div>
+</footer>
+
+<!-- Modales -->
+<div th:replace="${modalExito} ?: ~{}"></div>
+<div th:replace="${modalConfirmacion} ?: ~{}"></div>
+<div th:replace="${modalCarga} ?: ~{}"></div>
+
+<!-- Scripts específicos de cada vista -->
+<th:block th:replace="~{::scripts}"></th:block>
+
+<!-- Script global de navegación/búsqueda -->
+<script th:src="@{/JS/navegacion.js}" defer></script>
+
+<!-- Script del menú de usuario y responsive -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // ==========================================
+        // MENÚ DESPLEGABLE DE USUARIO
+        // ==========================================
+        const userBtn = document.getElementById('userMenuBtn');
+        const userMenu = document.getElementById('userMenu');
+
+        if (!userBtn || !userMenu) {
+            return;
+        }
+
+        // Toggle menu al hacer click en el botón
+        userBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isHidden = userMenu.classList.contains('hidden');
+            userMenu.classList.toggle('hidden');
+            userBtn.setAttribute('aria-expanded', !isHidden);
+            console.log('🔄 Menú:', isHidden ? 'abierto' : 'cerrado');
+        });
+
+        // Cerrar al hacer click fuera del menú
+        document.addEventListener('click', (e) => {
+            if (!userMenu.classList.contains('hidden') &&
+                !userMenu.contains(e.target) &&
+                !userBtn.contains(e.target)) {
+                userMenu.classList.add('hidden');
+                userBtn.setAttribute('aria-expanded', 'false');
+
+            }
+        });
+
+        // Cerrar con tecla Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !userMenu.classList.contains('hidden')) {
+                userMenu.classList.add('hidden');
+                userBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // ==========================================
+        // RESPONSIVE: CAMBIO DE ÍCONO
+        // ==========================================
+        const userIcon = document.getElementById('userIcon');
+        const barsIcon = document.getElementById('barsIcon');
+        const mediaQuery = window.matchMedia('(max-width: 480px)');
+
+        function handleIconChange(e) {
+            if (e.matches) {
+                // Pantalla pequeña: mostrar icono de hamburguesa
+                userIcon.style.display = 'none';
+                barsIcon.style.display = 'inline-block';
+                console.log('📱 Modo móvil: ícono hamburguesa');
+            } else {
+                // Pantalla grande: mostrar icono de usuario
+                userIcon.style.display = 'inline-block';
+                barsIcon.style.display = 'none';
+                console.log('💻 Modo desktop: ícono usuario');
+            }
+        }
+
+        // Ejecutar al cargar la página
+        handleIconChange(mediaQuery);
+
+        // Escuchar cambios en el tamaño de pantalla
+        mediaQuery.addEventListener('change', handleIconChange);
+    });
+
+    // ==========================================
+    // FUNCIONES ADICIONALES (mantén las que tenías)
+    // ==========================================
+
+    // Función para abrir detalles del desastre
+    function openDisaster(disasterId) {
+        console.log('Abriendo información sobre:', disasterId);
+        // Aquí puedes agregar la lógica para navegar o mostrar detalles
+    }
+
+    // Manejo de paginación (si lo usas)
+    const paginationDots = document.querySelectorAll('.pagination-dot');
+    const paginationArrow = document.querySelector('.pagination-arrow');
+
+    if (paginationDots.length > 0) {
+        paginationDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                paginationDots.forEach(d => d.classList.remove('active'));
+                dot.classList.add('active');
+                console.log('Página seleccionada:', index + 1);
+            });
+        });
+    }
+
+    if (paginationArrow) {
+        paginationArrow.addEventListener('click', () => {
+            console.log('Cargando más contenido...');
+            window.scrollTo({
+                top: document.body.scrollHeight,
+                behavior: 'smooth'
+            });
+        });
+    }
+</script>
+</body>
+</html>

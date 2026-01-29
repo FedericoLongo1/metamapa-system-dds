@@ -1,0 +1,50 @@
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base ::html}">
+
+<th:block th:fragment="cssParticular">
+    <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/controlDeHechos/solicitarEliminacion.css}">
+</th:block>
+
+<main class="main-content" th:fragment="contenido">
+    <div id="ctx" hidden th:data-id-hecho="${idHecho}"></div>
+
+    <div class="form-container">
+        <h1 class="main-title">Solicitar eliminación</h1>
+        <h2 class="hecho-subtitle" th:text="${titulo_hecho}"></h2>
+
+        <div class="hecho-summary">
+            <div class="summary-item">
+                <strong>Descripción:</strong>
+                <p class="descripcion-txt" th:text="${descripcion}"></p>
+            </div>
+            <div class="summary-item">
+                <strong>Categoría:</strong>
+                <span th:text="${categoria}"></span>
+            </div>
+            <div class="summary-item">
+                <strong>Fecha:</strong>
+                <span th:text="${fecha}"></span>
+            </div>
+            <div class="summary-item">
+                <strong>Ubicación:</strong>
+                <span th:text="${ubicacion}"></span>
+            </div>
+        </div>
+
+        <!-- FORM SIN action/method: lo maneja JS -->
+        <form id="frm-motivo" class="motivo-form">
+            <label for="motivo" class="motivo-label">Motivo</label>
+            <textarea id="motivo" name="motivo" rows="8"
+                      placeholder="Una breve explicación de por qué esta pieza de información debería ser eliminada..."></textarea>
+
+            <div class="button-wrapper">
+                <button id="submit_button" class="submit-button">Enviar solicitud</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<th:block th:fragment="scripts">
+    <script th:src="@{/JS/creacionDeSoliDeEliminacion.js}"></script>
+</th:block>
+</html>

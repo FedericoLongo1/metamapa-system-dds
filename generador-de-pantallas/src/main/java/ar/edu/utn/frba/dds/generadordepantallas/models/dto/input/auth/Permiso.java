@@ -1,0 +1,14 @@
+package ar.edu.utn.frba.dds.generadordepantallas.models.dto.input.auth;
+
+
+public enum Permiso {
+  VER_HECHOS,
+  CARGAR_HECHOS,
+  SOLICITAR_ELIMINACION,
+  VER_SOLICITUDES,
+  VER_SOLICITUDES_GLOBALES,
+  MODIFICAR_COLECCIONES,
+  MODIFICAR_SOLICITUDES,
+  CREAR_FUENTES,
+  MODIFICAR_FUENTES
+}

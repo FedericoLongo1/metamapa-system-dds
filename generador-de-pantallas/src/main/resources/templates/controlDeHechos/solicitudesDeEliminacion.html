@@ -1,0 +1,61 @@
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base ::html}">
+
+<th:block th:fragment="cssParticular">
+    <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/controlDeHechos/solicitudesDeEliminacion.css}"/>
+</th:block>
+
+<!-- CONTENIDO CENTRAL -->
+<main class="main-content" th:fragment="contenido">
+    <div class="content-container">
+        <h1 class="page-title">Solicitudes de Eliminación</h1>
+
+        <div id="pendingFacts" class="pending-facts-list">
+            <th:block th:each="solicitud, i : ${solicitudes}">
+                <div th:class="${i.index} >= 10 ? 'fact-card is-hidden' : 'fact-card'">
+                    <div class="fact-info">
+                        <h3 class="fact-title" th:text="${solicitud.hecho.titulo}"></h3>
+                        <div class="fact-details">
+                            <span class="fact-date" th:text="${solicitud.hecho.fechaDelAcontecimiento}"></span>
+                            <span class="fact-separator">•</span>
+                            <span class="fact-location"
+                                  th:text="|${solicitud.hecho.lugarDelAcontecimiento}|"></span>
+                        </div>
+                    </div>
+                    <button class="review-btn" type="button"
+                            th:onclick="|reviewRequest(${solicitud.id},'/solicitudEliminacion/')|">
+                        Ver detalle
+                    </button>
+                </div>
+            </th:block>
+        </div>
+
+        <!-- Botón Ver más solo si hay más de 10 -->
+        <div class="load-more-container" th:if="${solicitudes.size() > 10}">
+            <button id="loadMoreBtn" class="load-more-btn" onclick="loadMoreFacts()">Ver más</button>
+        </div>
+    </div>
+</main>
+
+
+
+
+<th:block th:fragment="scripts">
+    <script th:src="@{/JS/botonVerMas.js}"></script>
+    <script th:src="@{/JS/redirect.js}"></script>
+    <script>
+
+        const factCards = document.querySelectorAll('.fact-card');
+        factCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</th:block>
+
+</html>

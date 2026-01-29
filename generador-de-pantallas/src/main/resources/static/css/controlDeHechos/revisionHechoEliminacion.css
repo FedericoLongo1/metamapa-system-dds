@@ -1,0 +1,253 @@
+
+
+/* ================================
+   CONTENIDO PRINCIPAL
+================================ */
+.main-content {
+  background-color: #f8f9fa;
+  padding: 2rem 4rem;
+  flex: 1; /* ocupa el espacio restante entre navbar y footer */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.fact-review-container {
+  background-color: #e0e0e0;
+  border-radius: 12px;
+  max-width: 600px;
+  width: 100%;
+  margin-top: 1rem;   /* menos espacio arriba */
+  margin-bottom: 1rem; /* menos espacio abajo */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* --- Header del hecho --- */
+.fact-header {
+  padding: 2rem 2rem 1.5rem;
+  border-bottom: 1px solid #ccc;
+}
+
+.fact-title {
+  font-family: var(--font-family-helvetica);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.fact-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fact-tag {
+  background-color: var(--ColorTerciario);
+  font-family: var(--font-family-helvetica);
+  color: #fff;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.fact-tag:hover {
+  background-color: rgba(66, 56, 109, 0.9);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.fact-date {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-rgb-75-75-75);
+}
+
+/* --- Contenido del hecho --- */
+.fact-content {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid #ccc;
+}
+
+.fact-description {
+  font-size: 0.95rem;
+  color: #333;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+/* --- Estado y acciones --- */
+.status-section {
+  font-family: var(--font-family-helvetica);
+  padding: 1.5rem 2rem 2rem;
+  background-color: #cccccc;
+  color: #fff;
+}
+
+.status-header {
+  margin-bottom: 1rem;
+}
+
+.status-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #000000;
+}
+
+.status-value {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #000000;
+}
+
+.status-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.status-btn {
+  background-color: var(--ColorTerciario);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.status-btn:hover {
+  background-color: rgba(66, 56, 109, 0.9);
+  transform: translateY(-1px);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+.reject-btn,
+.accept-btn {
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-family-inter);
+  transition: all 0.3s ease;
+  color: #fff;
+}
+
+.reject-btn {
+  background-color: #e74c3c;
+}
+
+.reject-btn:hover {
+  background-color: #c0392b;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.accept-btn {
+  background-color: #27ae60;
+}
+
+.accept-btn:hover {
+  background-color: #229954;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .main-content {
+    padding: 1rem 2rem;
+  }
+
+ .navbar .logo img {
+    margin-left: 1rem;
+  }
+
+  .user-icon a {
+    margin-right: 1rem;
+  }
+
+  .search-container {
+    margin: 0 2rem;
+    min-width: 200px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .fact-review-container {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    padding: 0;
+  }
+
+  .fact-header {
+    padding: 1.5rem;
+  }
+
+  .fact-content {
+    padding: 1rem 1.5rem;
+  }
+
+  .status-section {
+    padding: 1rem 1.5rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 1rem;
+  }
+
+ .navbar {
+    flex-direction: column;
+    height: auto;
+    padding: 1rem;
+  }
+
+  .search-container {
+    margin: 1rem 0;
+  }
+
+  .footer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-left {
+    margin-left: 0;
+  }
+
+  .fact-review-container {
+    padding: 0;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .fact-header,
+  .fact-content,
+  .status-section {
+    padding: 1rem;
+  }
+
+  .fact-title {
+    font-size: 1.3rem;
+  }
+}

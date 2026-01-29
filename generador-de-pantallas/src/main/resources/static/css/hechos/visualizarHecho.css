@@ -1,0 +1,197 @@
+/* ================================
+   VARIABLES / BASE
+================================ */
+:root{
+  --font-inter: 'Inter', system-ui, Arial, sans-serif;
+
+  --ColorFeli1: #006d77;      /* teal navbar/footer */
+  --ColorFeli2: #118ab2;      /* teal claro (hover) */
+  --ColorTerciario: #42386d;  /* violeta botones secundarios */
+
+  --ColorSecundario: #fb3434; /* rojo acciones */
+  --Blanco: #ffffff;
+  --Gris100: #f7f7f9;
+  --Gris200: #eeeeef;
+  --Gris300: #e6e6ea;
+  --Gris400: #d9d9df;
+  --Texto: #222;
+  --TextoSuave: #495057;
+}
+
+*{ box-sizing: border-box; }
+html, body{
+  height: 100%;
+  margin: 0;
+  font-family: var(--font-inter);
+  color: var(--Texto);
+}
+
+/* ================================
+   CONTENIDO
+================================ */
+.incident-main{
+  flex: 1;
+  background: var(--Gris100);
+  padding: 32px 0 72px;     /* <- SIEMPRE deja espacio antes del footer */
+}
+
+.incident-container{
+  width: min(1000px, 92%);
+  margin: 0 auto;
+  background: var(--Blanco);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.08);
+  padding: 24px 24px 28px;
+}
+
+.incident-title{
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 800;
+  margin: 0 0 12px;
+  color: #111;
+}
+
+.incident-container > hr{
+  border: 0;
+  border-top: 1px solid var(--Gris300);
+  margin: 8px 0 16px;
+}
+
+/* -------- Info -------- */
+.incident-info{ margin-bottom: 16px; }
+.incident-info hr{
+  border: 0; border-top: 1px solid var(--Gris200);
+  margin: 10px 0;
+}
+
+.info-item{
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 15px;
+}
+.info-label{
+  font-weight: 700;
+  color: #333;
+  min-width: 120px;
+  flex-shrink: 0;
+}
+.info-text{
+  color: var(--TextoSuave);
+  line-height: 1.6;
+}
+
+/* ================================
+   GALERÍA (triptych scroll)
+================================ */
+.image-gallery{
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px; /* btn – tira – btn */
+  gap: 12px;
+  align-items: center;
+  margin: 14px 0 22px;
+}
+
+.triptych-scroll{
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding-bottom: 4px; /* evita solaparse con el scrollbar */
+  outline: 0;
+}
+.triptych-item{
+  flex: 0 0 calc(33.333% - 8px);
+  height: 240px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--Gris200);
+  scroll-snap-align: start;
+}
+.triptych-item img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-nav{
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--ColorFeli1);
+  color: var(--Blanco);
+  display: grid; place-items: center;
+  cursor: pointer;
+  transition: background .2s ease, transform .06s ease;
+}
+.gallery-nav:hover{ background: var(--ColorFeli2); }
+.gallery-nav:active{ transform: scale(.96); }
+
+/* ================================
+   ACCIÓN + LABELS
+================================ */
+.report-btn{
+  display: inline-block;
+  margin: 4px 0 12px;
+  background: var(--ColorSecundario);
+  color: #fff;
+  text-decoration: none;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-weight: 700;
+  transition: background .2s ease, box-shadow .2s ease, transform .06s ease;
+}
+.report-btn:hover{ background: #d34040; box-shadow: 0 6px 14px rgba(211,64,64,.22); }
+.report-btn:active{ transform: translateY(1px); }
+
+.labels-section{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.label{
+  background: #eef1f4;
+  border: 1px solid #e1e6ea;
+  color: #425466;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.no-images-container {
+  display: flex;
+  flex-direction: column;      /* icono arriba del texto */
+  align-items: center;         /* centra horizontalmente */
+  justify-content: center;     /* centra verticalmente */
+  min-height: 300px;           /* asegura altura suficiente para centrar verticalmente */
+  width: 100%;
+}
+
+.suggestion-text {
+    /* Estilo para distinguirlo */
+    background-color: #f0f8ff; /* Un color pastel (azul claro) */
+    color: #31708f; /* Un color de texto que contraste (azul oscuro) */
+    border: 1px solid #bce8f1; /* Borde sutil */
+
+    /* Formato de texto y espaciado */
+    font-size: 0.8em;
+    padding: 0.2em 0.5em; /* Espaciado interno */
+    margin-left: 10px; /* Separación del elemento principal */
+    border-radius: 4px; /* Bordes redondeados */
+    display: inline-block; /* Para que tome el padding/margin */
+    font-style: italic; /* Opcional: para darle un toque diferente */
+}
+
+/* Opcional: Ajuste para el h1 */
+.incident-title {
+    display: inline-block; /* Para que el h1 y el span queden en la misma línea */
+    margin-bottom: 0;
+}
+
+

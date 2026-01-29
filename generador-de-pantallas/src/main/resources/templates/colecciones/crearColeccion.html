@@ -1,0 +1,378 @@
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base ::html}">
+
+<th:block th:fragment="cssParticular">
+  <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/colecciones/crearColeccion.css}"/>
+
+</th:block>
+
+<main class="main-content" th:fragment="contenido">
+
+  <div class="content-wrapper" th:attr="data-criterios=${criteriosJson}">
+
+    <div class="form-container">
+      <h1 class="form-title">Creación de Colección</h1>
+
+      <form class="coleccion-form" id="crear-coleccion-form" th:action="@{/coleccion}" method="POST">
+
+        <div class="form-group">
+          <label for="titulo">Título</label>
+          <input type="text" id="titulo" name="titulo" class="form-input" placeholder="Ingresa un título" required>
+        </div>
+
+        <div class="form-group">
+          <label for="descripcion">Descripción</label>
+          <textarea id="descripcion" name="descripcion" class="form-textarea" rows="4" placeholder="Describe de qué trata esta colección..."></textarea>
+        </div>
+
+        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+          <div class="form-group" style="flex: 1; min-width: 200px;">
+            <label for="fuente">Fuente</label>
+            <select id="fuente" name="fuente" class="form-select" style="max-width: 100%;" onchange="agregarFuente(this.value)">
+              <option value="">Seleccione una fuente</option>
+              <option th:each="fuente : ${fuentes}"
+                      th:value="${fuente.id}"
+                      th:text="${fuente.tipoFuente}">
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group" style="flex: 1; min-width: 200px;">
+            <label for="consenso">Consenso</label>
+            <select id="consenso" name="consenso" class="form-select" style="max-width: 100%;">
+              <option value="default">Default</option>
+              <option value="multiples menciones">Múltiples menciones</option>
+              <option value="mayoria simple">Mayoría simple</option>
+              <option value="absoluta">Absoluta</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 1rem; padding-top: 1.5rem; border-top: 1px solid rgba(0,0,0,0.1);">
+          <label for="criterio">Criterios de Pertenencia (Filtros)</label>
+          <select id="criterio" name="criterio" class="form-select" style="max-width: 100%;" onchange="agregarCriterio(this.value)">
+            <option value="">+ Agregar un criterio</option>
+            <option th:each="criterio : ${criterios}"
+                    th:value="${criterio.id}"
+                    th:text="${criterio.nombre}">
+            </option>
+          </select>
+        </div>
+
+        <div id="dynamic-criteria-inputs" class="dynamic-inputs-container">
+        </div>
+
+        <input type="hidden" id="json-payload-input" name="payload" />
+
+        <button type="submit" class="submit-button">Crear colección</button>
+      </form>
+    </div>
+
+    <div class="sidebar-container">
+      <div class="selection-section">
+        <h3 class="section-title">Fuentes Seleccionadas</h3>
+        <div class="tags-container" id="fuentes-seleccionadas">
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<th:block th:fragment="scripts">
+  <script>
+    // --- CONFIGURACIÓN INICIAL ---
+    const criteriosData = JSON.parse(document.querySelector('.content-wrapper').dataset.criterios || '[]');
+    const today = new Date().toISOString().split('T')[0];
+
+    let fuentesSeleccionadas = [];
+    let criteriosInstancias = [];
+
+    // --- FUNCIONES AUXILIARES ---
+
+    // Activa o desactiva una opción del Select de Criterios
+    function toggleOpcionSelect(templateId, deshabilitar) {
+      const select = document.getElementById('criterio');
+      const option = select.querySelector(`option[value="${templateId}"]`);
+      if (option) {
+        option.disabled = deshabilitar;
+      }
+    }
+
+    // --- LÓGICA DE CRITERIOS (CARDS) ---
+
+    function agregarCriterio(criterioId) {
+      if (!criterioId) return;
+
+      // 1. Verificar duplicados (Seguridad extra, aunque el select esté disabled)
+      const yaExiste = criteriosInstancias.some(inst => inst.templateData.id == criterioId);
+      if (yaExiste) {
+        document.getElementById('criterio').value = '';
+        return;
+      }
+
+      const template = criteriosData.find(c => c.id == criterioId);
+
+      if (template) {
+        // 2. Crear instancia (ID determinístico basado en el template ID)
+        const nuevaInstancia = {
+          instanceId: 'criterio_' + template.id,
+          templateData: template
+        };
+        criteriosInstancias.push(nuevaInstancia);
+
+        // 3. Renderizar Tarjeta
+        renderizarTarjetaCriterio(nuevaInstancia);
+
+        // 4. Deshabilitar la opción en el select
+        toggleOpcionSelect(criterioId, true);
+
+        // 5. Resetear select
+        document.getElementById('criterio').value = '';
+      }
+    }
+
+    function eliminarCriterio(instanceId) {
+      // 1. Encontrar la instancia para rehabilitar el select
+      const instancia = criteriosInstancias.find(i => i.instanceId === instanceId);
+      if (instancia) {
+        toggleOpcionSelect(instancia.templateData.id, false);
+      }
+
+      // 2. Eliminar del array
+      criteriosInstancias = criteriosInstancias.filter(i => i.instanceId !== instanceId);
+
+      // 3. Eliminar del DOM
+      const card = document.getElementById(instanceId);
+      if (card) card.remove();
+    }
+
+    function renderizarTarjetaCriterio(instancia) {
+      const container = document.getElementById('dynamic-criteria-inputs');
+      const { instanceId, templateData } = instancia;
+
+      const card = document.createElement('div');
+      card.className = 'criterio-card';
+      card.id = instanceId;
+
+      let htmlCampos = '';
+
+      if (templateData.camposRequeridos) {
+        templateData.camposRequeridos.forEach(campo => {
+          let inputType = "text";
+          let extraAttrs = "";
+
+          if (campo.tipo === "DATE") {
+            inputType = "date";
+            // Validación cruzada de fechas
+            extraAttrs = `onchange="validarRangoFechas(this)"`;
+          } else if (campo.tipo === "NUMBER") {
+            inputType = "number";
+          }
+
+          // ID único para el input: "criterio_1_5" (Instancia_CampoID)
+          const uniqueInputId = `${instanceId}_${campo.id}`;
+
+          htmlCampos += `
+                    <div class="form-group">
+                        <label for="${uniqueInputId}">${campo.etiqueta}</label>
+                        <input type="${inputType}"
+                               id="${uniqueInputId}"
+                               data-instance-id="${instanceId}"
+                               data-campo-id="${campo.id}"
+                               data-campo-nombre="${campo.nombre}"
+                               class="form-input"
+                               ${extraAttrs} />
+                    </div>
+                `;
+        });
+      }
+
+      card.innerHTML = `
+            <div class="criterio-card-header">
+                <div class="criterio-card-title">
+                    <span>${templateData.nombre}</span>
+                </div>
+                <button type="button" class="btn-remove-card" onclick="eliminarCriterio('${instanceId}')" title="Quitar este filtro">
+                    ×
+                </button>
+            </div>
+            <div class="criterio-card-body">
+                ${htmlCampos}
+            </div>
+        `;
+
+      container.appendChild(card);
+    }
+
+    // --- VALIDACIÓN DE FECHAS ---
+    function validarRangoFechas(inputChanged) {
+      const instanceId = inputChanged.dataset.instanceId;
+      const campoNombre = inputChanged.dataset.campoNombre;
+
+      const card = document.getElementById(instanceId);
+      if (!card) return;
+
+      let inputDesde, inputHasta;
+
+      if (campoNombre === 'fecha_desde') {
+        inputDesde = inputChanged;
+        inputHasta = card.querySelector(`input[data-campo-nombre="fecha_hasta"]`);
+      } else if (campoNombre === 'fecha_hasta') {
+        inputDesde = card.querySelector(`input[data-campo-nombre="fecha_desde"]`);
+        inputHasta = inputChanged;
+      }
+
+      if (inputDesde && inputHasta) {
+        if (campoNombre === 'fecha_desde' && inputDesde.value) {
+          inputHasta.min = inputDesde.value;
+        }
+        if (campoNombre === 'fecha_hasta' && inputHasta.value) {
+          inputDesde.max = inputHasta.value;
+        }
+      }
+    }
+
+    // --- LÓGICA DE FUENTES (Sin cambios) ---
+    function agregarFuente(fuenteId) {
+      const select = document.getElementById('fuente');
+      const fuenteTexto = select.options[select.selectedIndex].text;
+      if (fuenteId && !fuentesSeleccionadas.some(f => f.id === fuenteId)) {
+        fuentesSeleccionadas.push({ id: fuenteId, texto: fuenteTexto });
+        actualizarFuentesUI();
+        select.value = '';
+      }
+    }
+    function eliminarFuente(fuenteId) {
+      fuentesSeleccionadas = fuentesSeleccionadas.filter(f => f.id !== fuenteId);
+      actualizarFuentesUI();
+    }
+    function actualizarFuentesUI() {
+      const container = document.getElementById('fuentes-seleccionadas');
+      container.innerHTML = '';
+      if(fuentesSeleccionadas.length === 0){
+        container.innerHTML = '<span style="color:#888; font-style:italic; padding-left:0.5rem;">Ninguna seleccionada</span>';
+      }
+      fuentesSeleccionadas.forEach(fuente => {
+        const tag = document.createElement('div');
+        tag.className = 'tag';
+        tag.innerHTML = `${fuente.texto} <span class="tag-close" onclick="eliminarFuente('${fuente.id}')">×</span>`;
+        container.appendChild(tag);
+      });
+    }
+    actualizarFuentesUI();
+
+    // --- ENVÍO DEL FORMULARIO ---
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('crear-coleccion-form');
+      const confirmModal = document.getElementById('confirmModal');
+      const confirmBtn = document.getElementById('confirmBtn');
+      const cancelBtn = document.getElementById('cancelConfirmBtn');
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        // Validaciones básicas antes del modal
+        if (fuentesSeleccionadas.length === 0) {
+          alert("Debes seleccionar al menos una fuente.");
+          return;
+        }
+        confirmModal.style.display = 'flex';
+      });
+
+      confirmBtn.addEventListener('click', function() {
+        confirmModal.style.display = 'none';
+        prepararYEnviarFormulario();
+      });
+
+      cancelBtn.addEventListener('click', () => confirmModal.style.display = 'none');
+      confirmModal.addEventListener('click', e => { if (e.target === confirmModal) confirmModal.style.display = 'none'; });
+    });
+
+    function prepararYEnviarFormulario() {
+      const form = document.getElementById('crear-coleccion-form');
+      const formData = new FormData(form);
+      const criteriosConfigurados = [];
+
+      // Recorremos las instancias para armar el JSON
+      criteriosInstancias.forEach(instancia => {
+        const criterioConfig = {
+          criterioTemplateId: instancia.templateData.id,
+          respuestas: []
+        };
+
+        if (instancia.templateData.camposRequeridos) {
+          instancia.templateData.camposRequeridos.forEach(campo => {
+            // ID determinístico para buscar valor
+            const uniqueInputId = `${instancia.instanceId}_${campo.id}`;
+            const inputElement = document.getElementById(uniqueInputId);
+
+            if (inputElement && inputElement.value) {
+              criterioConfig.respuestas.push({
+                valorCriterioId: campo.id,
+                valor: inputElement.value
+              });
+            }
+          });
+        }
+        criteriosConfigurados.push(criterioConfig);
+      });
+
+      const payload = {
+        titulo: formData.get('titulo'),
+        descripcion: formData.get('descripcion'),
+        consenso: formData.get('consenso'),
+        fuentes: fuentesSeleccionadas.map(f => f.id),
+        criterios: criteriosConfigurados
+      };
+
+      document.getElementById('json-payload-input').value = JSON.stringify(payload);
+      form.submit();
+    }
+  </script>
+
+  <script th:if="${mensaje}">
+    document.addEventListener('DOMContentLoaded', function() {
+      const modalOverlay = document.getElementById('successModal');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      if (modalOverlay && closeModalBtn) {
+        modalOverlay.style.display = 'flex';
+        const closeModal = () => modalOverlay.style.display = 'none';
+        closeModalBtn.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) closeModal(); });
+      }
+    });
+  </script>
+</th:block>
+
+</html>
+
+<th:block th:fragment="modalExito">
+  <div th:if="${mensaje}" id="successModal" class="modal-overlay" style="display:none;">
+    <div class="modal-content">
+      <div class="success-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+          <circle cx="26" cy="26" r="25" fill="none" stroke="#4CAF55" stroke-width="2"/>
+          <path fill="none" stroke="#4CAF55" stroke-width="3" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+        </svg>
+      </div>
+      <h2 th:text="${mensaje}">¡Colección creada!</h2>
+      <p>Tu colección ha sido registrada correctamente.</p>
+      <div class="modal-actions">
+        <button id="closeModalBtn" class="btn btn-secondary">Crear otra</button>
+        <a th:if="${idColeccion}" th:href="@{/coleccion/{id}(id=${idColeccion})}" class="btn btn-primary">Ver colección</a>
+      </div>
+    </div>
+  </div>
+</th:block>
+
+<th:block th:fragment="modalConfirmacion">
+  <div id="confirmModal" class="modal-overlay" style="display:none;">
+    <div class="modal-content">
+      <h2>Confirmar creación</h2>
+      <p>¿Estás seguro de que quieres crear esta colección?</p>
+      <div class="modal-actions">
+        <button id="cancelConfirmBtn" class="btn btn-secondary">Cancelar</button>
+        <button id="confirmBtn" class="btn btn-primary">Confirmar</button>
+      </div>
+    </div>
+  </div>
+</th:block>

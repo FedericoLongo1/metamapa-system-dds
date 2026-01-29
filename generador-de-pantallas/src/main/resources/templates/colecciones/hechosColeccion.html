@@ -1,0 +1,219 @@
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base ::html}">
+
+<th:block th:fragment="cssParticular">
+    <link href="https://fonts.googleapis.com/css?family=Inter&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/colecciones/hechosColeccion.css}" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</th:block>
+
+<!-- CONTENIDO PRINCIPAL -->
+<main class="main-content" th:fragment="contenido">
+    <section class="intro">
+        <h1 class="intro-titulo" th:text="${titulo}"></h1>
+        <p class="intro-descripcion" th:text="${descripcion}"></p>
+    </section>
+
+    <section class="map-section">
+        <aside class="sidebar-filtros">
+            <form th:action="@{/coleccion/filtrar}" method="post">
+                <input type="hidden" name="handle" th:value="${handle}"/>
+
+                <label>
+                    Navegación curada
+                    <label class="switch">
+                        <input type="hidden" name="curado" value="false"/>
+                        <input type="checkbox"
+                               name="curado"
+                               value="true"
+                               th:checked="${requestFiltros != null && requestFiltros.curado != null && requestFiltros.curado == true}"/>
+                        <span class="slider round"></span>
+                    </label>
+                </label>
+
+                <label>Título
+                    <input type="text"
+                           name="filtros.titulo"
+                           placeholder="Título del hecho"
+                           th:value="${requestFiltros != null && requestFiltros.filtros != null && requestFiltros.filtros.titulo != null ? requestFiltros.filtros.titulo : ''}"/>
+                </label>
+
+                <label>Descripción
+                    <input type="text"
+                           name="filtros.descripcion"
+                           placeholder="Descripción contiene..."
+                           th:value="${requestFiltros != null && requestFiltros.filtros != null && requestFiltros.filtros.descripcion != null ? requestFiltros.filtros.descripcion : ''}"/>
+                </label>
+
+                <label>Categoría
+                    <select name="filtros.categoria">
+                        <option value="">Todas</option>
+                        <option th:each="cat : ${categorias}"
+                                th:value="${cat}"
+                                th:text="${cat}"
+                                th:selected="${requestFiltros != null && requestFiltros.filtros != null && requestFiltros.filtros.categoria != null && requestFiltros.filtros.categoria.equals(cat)}">
+                        </option>
+                    </select>
+                </label>
+
+                <label>Fecha desde
+                    <input type="date"
+                           name="filtros.fechaDesde"
+                           id="fechaDesde"
+                           class="input-fecha"
+                           th:value="${requestFiltros != null && requestFiltros.filtros != null && requestFiltros.filtros.fechaDesde != null ? requestFiltros.filtros.fechaDesde : ''}"/>
+                </label>
+
+                <label>Hasta
+                    <input type="date"
+                           name="filtros.fechaHasta"
+                           id="fechaHasta"
+                           class="input-fecha"
+                           th:value="${requestFiltros != null && requestFiltros.filtros != null && requestFiltros.filtros.fechaHasta != null ? requestFiltros.filtros.fechaHasta : ''}"/>
+                </label>
+
+                <span class="error-message" id="errorFechas">
+          La fecha "desde" no puede ser mayor a la fecha "hasta"
+        </span>
+
+                <div class="filter-actions">
+                    <button type="submit" class="btn-aplicar">Aplicar filtros</button>
+                    <a th:href="@{/coleccion/{handle}(handle=${handle})}" class="btn-limpiar">
+                        Limpiar filtros
+                    </a>
+                </div>
+            </form>
+        </aside>
+
+        <!-- Contenedor del mapa -->
+        <div id="map"></div>
+    </section>
+</main>
+
+<!-- Leaflet JS -->
+<th:block th:fragment="scripts">
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+
+        // ========= VALIDACIÓN DE FECHAS =========
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('.sidebar-filtros form');
+            const fechaDesde = document.getElementById('fechaDesde');
+            const fechaHasta = document.getElementById('fechaHasta');
+            const errorFechas = document.getElementById('errorFechas');
+
+            console.log('Form:', form);
+            console.log('FechaDesde:', fechaDesde);
+            console.log('FechaHasta:', fechaHasta);
+            console.log('ErrorFechas:', errorFechas);
+
+            // Función para validar fechas
+            function validarFechas() {
+                if (fechaDesde.value && fechaHasta.value) {
+                    const desde = new Date(fechaDesde.value);
+                    const hasta = new Date(fechaHasta.value);
+
+                    console.log('Validando - Desde:', desde, 'Hasta:', hasta);
+
+                    if (desde > hasta) {
+                        console.log('ERROR: fecha desde mayor a fecha hasta');
+                        errorFechas.classList.add('visible');
+                        fechaHasta.classList.add('input-error');
+                        return false;
+                    } else {
+                        console.log('OK: fechas válidas');
+                        errorFechas.classList.remove('visible');
+                        fechaHasta.classList.remove('input-error');
+                        return true;
+                    }
+                }
+                errorFechas.classList.remove('visible');
+                fechaHasta.classList.remove('input-error');
+                return true;
+            }
+
+            // Validar al cambiar las fechas
+            if (fechaDesde && fechaHasta) {
+                fechaDesde.addEventListener('change', function() {
+                    console.log('Cambió fecha desde:', this.value);
+                    validarFechas();
+                });
+
+                fechaHasta.addEventListener('change', function() {
+                    console.log('Cambió fecha hasta:', this.value);
+                    validarFechas();
+                });
+            }
+
+            // Validar al enviar el formulario
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    console.log('Submit del formulario');
+                    if (!validarFechas()) {
+                        e.preventDefault();
+                        alert('Por favor corrige las fechas antes de aplicar los filtros');
+                        return false;
+                    }
+                });
+            }
+
+            // ========= MAPA LEAFLET =========
+            const map = L.map('map').setView([-33.5, -60.5], 9);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap'
+            }).addTo(map);
+
+            const agregador = /*[[${agregador}]]*/ "";
+            const hechos = /*[[${hechos}]]*/ [];
+
+            console.log('Agregador:', agregador);
+            console.log('Hechos:', hechos);
+
+            if (hechos && hechos.length > 0) {
+                hechos.forEach(function(h) {
+                    if (h.latitud && h.longitud) {
+                        const lat = parseFloat(h.latitud);
+                        const lng = parseFloat(h.longitud);
+                        const fecha = h.fechaDelAcontecimiento || 'Sin fecha';
+                        const titulo = h.titulo || 'Sin título';
+                        const cat = h.categoria || 'Sin categoría';
+
+                        let imgUrl = '';
+                        if (h.contenidoMultimedia && h.contenidoMultimedia.length > 0) {
+                            imgUrl = agregador + '/public/redirigirMultimedia/' + h.id + '/' + h.contenidoMultimedia[0];
+                        }
+
+                        const url = '/hechos/' + h.id;
+
+                        let popupContent = '<div class="popup-card">';
+
+                        if (imgUrl) {
+                            popupContent += '<img src="' + imgUrl + '" alt="Imagen Hecho" style="width: 100%; height: 150px; object-fit: cover;">';
+                        } else {
+                            popupContent += '<img src="/images/imagen_default_colecciones.png" alt="Imagen Hecho" style="width: 100%; height: 150px; object-fit: cover;">';
+
+                        }
+
+                        popupContent += '<div class="popup-card-content">' +
+                            '<div class="date">' + fecha + '</div>' +
+                            '<a href="' + url + '" style="text-decoration: none; color: #333; font-weight: bold;">' + titulo + '</a>' +
+                            '<p class="category">' + cat + '</p>' +
+                            '</div>' +
+                            '</div>';
+
+                        L.marker([lat, lng])
+                            .addTo(map)
+                            .bindPopup(popupContent);
+                    }
+                });
+            } else {
+                console.log('No hay hechos para mostrar');
+            }
+        });
+        /*]]>*/
+    </script>
+</th:block>
+
+</html>

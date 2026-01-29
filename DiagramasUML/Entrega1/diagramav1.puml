@@ -1,0 +1,78 @@
+@startuml
+abstract Usuario
+
+class Administrador{
+-Nombre: String
+-MetodoDeCarga: LoadService
++importarHecho(LoadService archivo)
++gestionarSolicitud(Solicitud solicitud, Boolean estado)
+}
+
+class Visualizador{
++navegarColeccion(Coleccion coleccion)
++navegarColeccionConFiltro(Coleccion coleccion) //ni idea esto
+}
+
+class Contribuyente
+
+class Coleccion{
+-Titulo : String
+-Descripcion : String
+-CriterioDePertenencia : Criterio
+-Hechos: List<Hecho>
++AgregarHechos(): Void
+}
+
+class Hecho{
+-Titulo : String
+-Descripcion : String
+-Categoria : Categoria
+-LugarDelAcontecimiento: Lugar
+-FechaDelAcontecimiento: LocalDate
+-FechaDeCarga: LocalDate
+-Origen: LoadService
+-ContenidoMultimedia: Multimedia
+-ar.edu.utn.frba.dds.models.entities.Info.Etiqueta: TagService
+}
+
+interface Multimedia{}
+
+interface LoadService{}
+
+interface TagService{}
+
+class Lugar{
+-Latitud: Double
+-Longitud: Double
+}
+
+class Solicitud{
+-Estado: Boolean
+}
+
+Administrador --> "Crea" Coleccion
+
+LoadService <|.. Administrador
+
+Coleccion --o Hecho
+
+Hecho ..|> Multimedia
+
+Hecho ..|> LoadService
+
+Hecho --|> TagService
+
+Hecho o-- Solicitud
+
+Administrador --> Solicitud
+
+Solicitud <-- Contribuyente
+
+Visualizador --> Coleccion
+
+Hecho --> Lugar
+
+Usuario <|-- Administrador
+Usuario <|-- Contribuyente
+Usuario <|-- Visualizador
+@enduml

@@ -1,0 +1,190 @@
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base ::html}">
+
+<th:block th:fragment="cssParticular">
+    <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/controlDeHechos/evaluando-modificacion.css}"/>
+</th:block>
+
+<!-- CONTENIDO CENTRAL -->
+<main class="main-content" th:fragment="contenido">
+    <div id="ctx" hidden th:data-id="${solicitudId}" ></div>
+
+    <div class="evaluacion-container">
+        <h1 class="main-title">Evaluar cambios</h1>
+
+        <div class="comparacion-wrapper">
+            <!-- Columna: Estado Actual -->
+            <div class="info-card">
+                <div class="card-header">
+                    <h3>Estado actual</h3>
+                </div>
+                <div class="card-body">
+                    <h2 class="card-title" data-key="titulo" th:text="${titulo_hecho}"></h2>
+
+                    <div class="detail-item">
+                        <strong>Descripción:</strong>
+                        <p data-key="descripcion" th:text="${descripcion}"></p>
+                    </div>
+
+                    <div class="detail-item">
+                        <strong>Categoría:</strong>
+                        <span data-key="categoria" th:text="${categoria}"></span>
+                    </div>
+
+                    <div class="detail-item">
+                        <strong>Fecha:</strong>
+                        <span data-key="fecha" th:text="${fecha}"></span>
+                    </div>
+
+                    <div class="detail-item">
+                        <strong>Ubicación:</strong>
+                        <span data-key="ubicacion" th:text="${ubicacion}" id="ubicacion"></span>
+                    </div>
+
+                    <div class="detail-item">
+                        <strong>Multimedia:</strong>
+                        <ul>
+                        <th:block th:each="archivo, index : ${multimedia_hecho}">
+                            <li><a th:href="@{${agregador} + '/public/redirigirMultimedia/' + ${id_hecho} + '/' + ${archivo}}" th:text="Link + ' - '  + ${index.count}"></a></li>
+                        </th:block>
+
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna: Hecho Modificado -->
+            <div class="info-card">
+                <div class="card-header">
+                    <h3>Hecho modificado</h3>
+                </div>
+                <div class="card-body">
+                    <h2 class="card-title" data-key="titulo" th:text="${titulo_hechoModificado}"></h2>
+
+                    <div class="detail-item">
+                        <strong>Descripción:</strong>
+                        <p data-key="descripcion">
+                            <span th:text="${descripcion_hechoModificado}"></span>
+                        </p>
+                    </div>
+
+                    <div class="detail-item">
+                        <strong>Categoría:</strong>
+                        <span data-key="categoria" th:text="${categoria_hechoModificado}"></span>
+                    </div>
+
+                    <div class="detail-item">
+                        <strong>Fecha:</strong>
+                        <span data-key="fecha" th:text="${fecha_hechoModificado}"></span>
+                    </div>
+
+                    <div class="detail-item">
+                        <strong>Ubicación:</strong>
+                        <span data-key="ubicacion" th:text="${ubicacion_hechoModificado}" id="ubicacion_modificada"></span>
+                    </div>
+
+                    <div class="detail-item">
+                        <strong>Multimedia:</strong>
+                        <ul>
+                        <th:block th:each="archivo, index : ${multimedia_hechoModificado}">
+                            <li><a th:href="@{${dinamica} + '/multimediaHechoModificado/' + ${archivo}}" th:text="Link + ' - '  + ${index.count}"></a></li>
+                        </th:block>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sugerencias -->
+        <div class="sugerencias-section">
+            <h2>Sugerencias <span class="opcional">(opcional)</span></h2>
+            <form class="sugerencias-form">
+                <input name="titulo" placeholder="Título">
+                <input name="descripcion" placeholder="Descripción">
+                <input name="categoria" placeholder="Categoría">
+                <input name="fechaDelAcontecimiento" placeholder="Fecha">
+                <input name="ubicacion" placeholder="Ubicación">
+                <input name="contenidoMultimedia" placeholder="Multimedia">
+            </form>
+        </div>
+
+
+        <!-- Botones -->
+        <div class="action-buttons">
+            <button type="button" id="btn-rechazar"  class="btn btn-rechazar">Rechazar</button>
+            <button type="button" id="btn-aceptar"   class="btn btn-aceptar">Aceptar cambios</button>
+        </div>
+    </div>
+
+
+    <div id="latitud" hidden th:data-id="${latitud}" ></div>
+    <div id="longitud" hidden th:data-id="${longitud}" >
+
+        <div id="latitud_modificada" hidden th:data-id="${latitud_hechoModificado}" ></div>
+        <div id="longitud_modificada" hidden th:data-id="${longitud_hechoModificado}" ></div>
+</main>
+
+
+    <th:block th:fragment="scripts">
+        <script th:src="@{/JS/evaluacionModificacion.js}"></script>
+        <script>
+            (async () => {
+                const ubicacion = document.getElementById("ubicacion")
+                const latitud= document.getElementById("latitud").dataset.id
+                const longitud = document.getElementById("longitud").dataset.id
+
+                try {
+                    const response = await fetch(`https://apis.datos.gob.ar/georef/api/ubicacion?lat=${latitud}&lon=${longitud}&aplanar=true&campos=estandar\n`
+                        , {
+                            method: 'GET',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            }
+                        });
+
+                    const data = await response.json();
+                    console.log(data);
+
+                    console.log(data.ubicacion.departamento_nombre);
+                    console.log(data.ubicacion.provincia_nombre);
+
+                    const nuevaUbicacion = data.ubicacion.departamento_nombre + ', ' + data.ubicacion.provincia_nombre;
+
+                    ubicacion.textContent = nuevaUbicacion
+                } catch (e){
+                    console.log(e);
+                }
+            })();
+            (async () => {
+                const ubicacion = document.getElementById("ubicacion_modificada")
+                const latitud= document.getElementById("latitud_modificada").dataset.id
+                const longitud = document.getElementById("longitud_modificada").dataset.id
+
+                try {
+                    const response = await fetch(`https://apis.datos.gob.ar/georef/api/ubicacion?lat=${latitud}&lon=${longitud}&aplanar=true&campos=estandar\n`
+                        , {
+                            method: 'GET',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            }
+                        });
+
+                    const data = await response.json();
+                    console.log(data);
+
+                    console.log(data.ubicacion.departamento_nombre);
+                    console.log(data.ubicacion.provincia_nombre);
+
+                    const nuevaUbicacion = data.ubicacion.departamento_nombre + ', ' + data.ubicacion.provincia_nombre;
+
+                    ubicacion.textContent = nuevaUbicacion
+                } catch (e){
+                    console.log(e);
+                }
+            })();
+
+        </script>
+    </th:block>
+
+
+</html>

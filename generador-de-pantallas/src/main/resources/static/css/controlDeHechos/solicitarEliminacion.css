@@ -1,0 +1,108 @@
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.form-container{
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+/* Títulos */
+.main-title{
+  font-family: var(--font-family-inter);
+  font-weight: 700;
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.hecho-subtitle{
+  font-family: var(--font-family-inter);
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 0 0 1rem;
+  color: var(--ColorTerciario);
+}
+
+/* ===== RESUMEN DEL HECHO ===== */
+.hecho-summary{
+  background: var(--Blanco);
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.06);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.summary-item{
+  display: flex;
+  gap: .5rem;
+  padding: .6rem 0;
+  border-top: 1px solid #f1f1f1;
+  font-size: .96rem;
+  color: #333;
+}
+.summary-item:first-child{ border-top: 0; }
+.summary-item strong{
+  min-width: 110px;
+  color: #6b7280;
+  font-weight: 600;
+}
+.descripcion-txt{ line-height: 1.55; }
+
+/* ===== FORMULARIO MOTIVO ===== */
+.motivo-form{
+  margin-top: 1rem;
+}
+.motivo-label{
+  display: block;
+  font-family: var(--font-family-inter);
+  font-weight: 600;
+  margin-bottom: .5rem;
+  color: var(--text-rgb-75-75-75);
+}
+#motivo{
+  width: 100%;
+  min-height: 160px;
+  padding: .9rem 1rem;
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+  font-family: var(--font-family-inter);
+  font-size: 1rem;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+  transition: border .2s ease, box-shadow .2s ease;
+}
+#motivo:focus{
+  border-color: var(--ColorFeli2);
+  box-shadow: 0 0 0 3px rgba(17,138,178,.15);
+}
+
+/* Botón enviar (mismo estilo del resto) */
+.button-wrapper{
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+.submit-button{
+  padding: .85rem 1.6rem;
+  background: var(--ColorTerciario);
+  color: var(--Blanco);
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-family-inter);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .2s ease, box-shadow .2s ease, transform .05s ease;
+}
+.submit-button:hover{
+  background: rgba(66,56,109,.92);
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+.submit-button:active{ transform: translateY(1px); }
+
+/* ===== Responsive ===== */
+@media (max-width: 576px){
+  .main-title{ font-size: 1.75rem; }
+  .hecho-subtitle{ font-size: 1.1rem; }
+  .summary-item{ flex-direction: column; }
+  .summary-item strong{ min-width: 0; }
+}

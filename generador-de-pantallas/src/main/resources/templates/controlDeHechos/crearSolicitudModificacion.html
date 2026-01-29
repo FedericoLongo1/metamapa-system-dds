@@ -1,0 +1,303 @@
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base ::html}">
+
+<th:block th:fragment="cssParticular">
+    <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/hechos/creacionHecho.css}"/>
+    <!-- CSS Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+    <style>
+    .categoria-input-group {
+            display: flex;
+            gap: 0.5rem;
+            align-items: flex-start;
+        }
+        .categoria-input-group select,
+        .categoria-input-group input {
+            flex: 1;
+        }
+        #categoriaPersonalizada {
+            display: none;
+        }
+    </style>
+</th:block>
+
+<!-- CONTENIDO PRINCIPAL -->
+<main class="main-content" th:fragment="contenido">
+    <div class="form-container">
+        <h1 class="form-title">Modificar hecho</h1>
+
+        <form class="hecho-form" method="post" th:action="${action}" enctype="multipart/form-data">
+            <!-- Título -->
+            <div class="form-group">
+                <label for="titulo">Título</label>
+                <input type="text" id="titulo" name="titulo" class="form-input"
+                       th:value="${hecho.titulo}" required>
+            </div>
+
+            <!-- Descripción -->
+            <div class="form-group">
+                <label for="descripcion">Descripción</label>
+                <textarea id="descripcion" name="descripcion" class="form-textarea" rows="4"
+                          th:text="${hecho.descripcion}" required></textarea>
+            </div>
+
+            <!-- Mapa - usando clases del CSS existente -->
+            <div class="ubicacion-section">
+                <div id="map" class="map-container"></div>
+                <div id="direccion-seleccionada" class="direccion-box">
+                    Ubicación actual del hecho
+                </div>
+            </div>
+
+            <!-- Inputs ocultos -->
+            <input type="hidden" id="latitud" name="latitud" th:value="${hecho.getLatitud()}">
+            <input type="hidden" id="longitud" name="longitud" th:value="${hecho.getLongitud()}">
+
+            <!-- Categoría -->
+            <div class="form-group">
+                <label for="categoria">Categoría</label>
+                <div class="categoria-input-group">
+                    <select id="categoria" name="categoria" class="form-select" required>
+                        <option value="">Seleccionar categoría</option>
+                        <th:block th:each="cat : ${categorias}">
+                            <option th:value="${cat.nombre}"
+                                    th:text="${cat.nombre}"
+                                    th:selected="${cat.nombre == hecho.categoria}"></option>
+                        </th:block>
+                        <option value="otra">Otra (personalizada)</option>
+                    </select>
+                    <input type="text" id="categoriaPersonalizada" class="form-input"
+                           placeholder="Escribe tu categoría">
+                </div>
+            </div>
+
+            <!-- Fecha del acontecimiento -->
+            <div class="form-group">
+                <label for="fechaDelAcontecimiento">Fecha de descubrimiento</label>
+                <input type="datetime-local" id="fechaDelAcontecimiento"
+                       name="fechaDelAcontecimiento" class="form-input date-input"
+                       th:value="${fechaFormateada}"
+                       required>
+            </div>
+
+            <!-- ID Usuario -->
+            <input type="hidden" name="id_usuario" value="1"/>
+
+            <!-- Etiquetas -->
+            <div class="form-group" id="etiquetas-container">
+                <label for="etiquetas">Etiquetas</label>
+                <input type="text" name="etiquetas" class="form-input" placeholder="Ej: incendio">
+            </div>
+            <button type="button" id="add-etiqueta-btn" class="btn btn-secondary">+ Agregar etiqueta</button>
+
+            <!-- Multimedia -->
+            <div class="question-section">
+                <h3 class="question-title">Arrastra una foto y videos acá</h3>
+                <div class="file-upload-area">
+                    <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                    <p class="upload-text">Arrastra archivos aquí o haz clic para seleccionar</p>
+                    <input type="file" name="multimedia" class="file-input" multiple accept="image/*,video/*">
+                    <div id="preview-multimedia" class="file-preview"></div>
+                </div>
+            </div>
+
+            <!-- Botón Submit -->
+            <button type="submit" class="submit-button">Subir Hecho</button>
+        </form>
+    </div>
+</main>
+
+<th:block th:fragment="scripts">
+    <!-- JS Leaflet -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+
+    <script th:inline="javascript">
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                // Verificar Leaflet
+                if (typeof L === 'undefined') {
+                    console.error('Leaflet no está cargado');
+                    return;
+                }
+
+                // Coordenadas iniciales
+                const latInput = document.getElementById('latitud');
+                const lngInput = document.getElementById('longitud');
+
+               // console.log(lat2Input, lng2Input)
+
+                // Inicializar mapa
+                const map = L.map('map').setView([latInput.value, lngInput.value], 15);
+
+                // Agregar tile layer
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; OpenStreetMap contributors'
+                }).addTo(map);
+
+                const direccionBox = document.getElementById('direccion-seleccionada');
+
+                // Crear marcador
+                let marker = L.marker([latInput.value, lngInput.value], {
+                    draggable: true
+                }).addTo(map);
+
+                // Función para obtener dirección
+                function obtenerDireccion(lat, lng) {
+                    fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=es`)
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.address) {
+                                const addr = data.address;
+                                const calle = addr.road || '';
+                                const numero = addr.house_number || '';
+                                const barrio = addr.suburb || addr.neighbourhood || '';
+                                let direccion = '';
+                                if (calle) direccion += calle;
+                                if (numero) direccion += ` ${numero}`;
+                                if (barrio) direccion += `, ${barrio}`;
+                                direccionBox.textContent = direccion || `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+                            }
+                        });
+                }
+
+                // Dirección inicial
+                obtenerDireccion(latInput.value, lngInput.value);
+
+                // Click en mapa
+                map.on('click', function(e) {
+                    const { lat, lng } = e.latlng;
+                    latInput.value = lat.toFixed(6);
+                    lngInput.value = lng.toFixed(6);
+                    marker.setLatLng([lat, lng]);
+                    obtenerDireccion(lat, lng);
+                });
+
+                // Marcador arrastrable
+                marker.on('dragend', function() {
+                    const { lat, lng } = marker.getLatLng();
+                    latInput.value = lat.toFixed(6);
+                    lngInput.value = lng.toFixed(6);
+                    obtenerDireccion(lat, lng);
+                });
+
+                // Geocoder
+                L.Control.geocoder({
+                    defaultMarkGeocode: false
+                })
+                    .on('markgeocode', function(e) {
+                        const { center } = e.geocode;
+                        map.setView(center, 15);
+                        latInput.value = center.lat.toFixed(6);
+                        lngInput.value = center.lng.toFixed(6);
+                        marker.setLatLng(center);
+                        obtenerDireccion(center.lat, center.lng);
+                    })
+                    .addTo(map);
+
+                // Forzar redibujado
+                map.invalidateSize();
+
+            }, 200);
+        });
+    </script>
+
+    <script th:if="${mensaje}">
+        document.addEventListener('DOMContentLoaded', function() {
+            const modalOverlay = document.getElementById('successModal');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+
+            function closeModal() {
+                modalOverlay.style.display = 'none';
+            }
+
+            closeModalBtn.addEventListener('click', closeModal);
+            modalOverlay.addEventListener('click', function(event) {
+                if (event.target === modalOverlay) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoriaSelect = document.getElementById('categoria');
+            const categoriaPersonalizada = document.getElementById('categoriaPersonalizada');
+
+            categoriaSelect.addEventListener('change', function() {
+                if (this.value === 'otra') {
+                    categoriaPersonalizada.style.display = 'block';
+                    categoriaPersonalizada.required = true;
+                    categoriaPersonalizada.name = 'categoria';
+                    categoriaSelect.removeAttribute('name');
+                } else {
+                    categoriaPersonalizada.style.display = 'none';
+                    categoriaPersonalizada.required = false;
+                    categoriaPersonalizada.removeAttribute('name');
+                    categoriaSelect.name = 'categoria';
+                }
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fechaInput = document.getElementById('fechaDelAcontecimiento');
+            const ahora = new Date();
+            const año = ahora.getFullYear();
+            const mes = String(ahora.getMonth() + 1).padStart(2, '0');
+            const dia = String(ahora.getDate()).padStart(2, '0');
+            const hora = String(ahora.getHours()).padStart(2, '0');
+            const minuto = String(ahora.getMinutes()).padStart(2, '0');
+
+            const maxDateTime = `${año}-${mes}-${dia}T${hora}:${minuto}`;
+            fechaInput.setAttribute('max', maxDateTime);
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('etiquetas-container');
+            const addBtn = document.getElementById('add-etiqueta-btn');
+
+            addBtn.addEventListener('click', function() {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.name = 'etiquetas';
+                input.className = 'form-input';
+                input.placeholder = 'Otra etiqueta';
+                container.appendChild(input);
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fileInput = document.querySelector('input[name="multimedia"]');
+            const previewContainer = document.getElementById('preview-multimedia');
+
+            fileInput.addEventListener('change', function() {
+                previewContainer.innerHTML = '';
+
+                const files = Array.from(fileInput.files);
+                if (files.length === 0) {
+                    previewContainer.innerHTML = '<p>No se seleccionó ningún archivo.</p>';
+                    return;
+                }
+
+                const list = document.createElement('ul');
+                list.className = 'file-list';
+
+                files.forEach(file => {
+                    const item = document.createElement('li');
+                    item.textContent = file.name;
+                    list.appendChild(item);
+                });
+
+                previewContainer.appendChild(list);
+            });
+        });
+    </script>
+</th:block>

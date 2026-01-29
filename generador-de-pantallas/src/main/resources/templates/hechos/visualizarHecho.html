@@ -1,0 +1,87 @@
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base ::html}">
+
+<th:block th:fragment="cssParticular">
+  <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+  <link rel="stylesheet" th:href="@{/css/hechos/visualizarHecho.css}"/>
+</th:block>
+
+  <!-- CONTENIDO -->
+  <main class="container incident-main" th:fragment="contenido">
+    <div class="incident-container">
+      <h1 class="incident-title" th:text="${titulo}"></h1>
+      <hr>
+      <!-- INFO -->
+      <section class="incident-info">
+        <div class="info-item">
+          <span class="info-label">Descripción:</span>
+          <p class="info-text" th:text="${descripcion}">
+          </p>
+        </div>
+        <hr>
+        <div class="info-item"><span class="info-label">Categoría:</span><span class="info-text" th:text="${categoria}"></span></div>
+        <hr>
+        <div class="info-item"><span class="info-label">Fecha:</span><span class="info-text" th:text="${fecha}"></span></div>
+        <hr>
+        <div class="info-item"><span class="info-label">Ubicación:</span><span class="info-text" th:text="${ubicacion}"></span></div>
+      </section>
+
+      <!-- GALERÍA -->
+      <section class="row justify-content-center text-center my-2" th:if="${contenidoMultimedia.empty}">
+        <div class="col-12">
+          <i class="far fa-file-image fa-3x text-muted mb-3"></i>
+          <h5 class="text-muted">No hay imágenes cargadas para este hecho</h5>
+        </div>
+      </section>
+
+      <section th:unless="${contenidoMultimedia.empty}" class="image-gallery" aria-label="Galería de imágenes del hecho">
+        <button class="gallery-nav gallery-prev" aria-label="Anterior">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="triptych-scroll" tabindex="0">
+          <figure class="triptych-item" th:each="contenido : ${contenidoMultimedia}">
+            <img th:src="@{${agregador} + '/public/redirigirMultimedia/' + ${id} + '/' + ${contenido}}" alt="Imagen carrusel">
+          </figure>
+        </div>
+
+        <button class="gallery-nav gallery-next" aria-label="Siguiente">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </section>
+
+      <!-- ACCIÓN -->
+      <a class="report-btn" th:href="@{'/solicitarEliminacion/' + ${id}}">Solicitar eliminación</a>
+
+      <!-- LABELS -->
+      <section th:unless="${etiquetas.empty}" class="labels-section" aria-label="Etiquetas del hecho">
+        <div th:each="etiqueta : ${etiquetas}">
+          <span th:text="${etiqueta}" class="label">Incendio</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+<th:block th:fragment="scripts">
+  <script>
+    const track = document.querySelector('.triptych-scroll');
+    const prev = document.querySelector('.gallery-prev');
+    const next = document.querySelector('.gallery-next');
+
+    const step = () => Math.max(track.clientWidth / 3, 240); // avanza ~1 tarjeta
+
+    prev.addEventListener('click', () => {
+      track.scrollBy({ left: -step(), behavior: 'smooth' });
+    });
+    next.addEventListener('click', () => {
+      track.scrollBy({ left: step(), behavior: 'smooth' });
+    });
+
+    // Teclas ← →
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') prev.click();
+      if (e.key === 'ArrowRight') next.click();
+    });
+  </script>
+</th:block>
+</html>

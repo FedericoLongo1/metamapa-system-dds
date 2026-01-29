@@ -1,0 +1,95 @@
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base ::html}">
+
+<th:block th:fragment="cssParticular">
+  <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/controlDeHechos/hechosPendientesRevision.css}"/>
+</th:block>
+
+<main class="main-content" th:fragment="contenido">
+  <div class="content-container">
+    <h1 class="page-title">Hechos pendientes</h1>
+
+    <!-- ÚNICO contenedor de la lista -->
+    <div id="pendingFacts" class="pending-facts-list">
+      <th:block th:each="hecho, stat : ${hechos}">
+        <div class="fact-card"
+             th:classappend="${stat.index >= 10} ? ' is-hidden' : ''"
+             th:data-lat="${hecho.getLatitud()}"
+             th:data-lon="${hecho.getLongitud()}">
+          <div class="fact-info">
+            <h3 class="fact-title" th:text="${hecho.titulo}">Título</h3>
+            <div class="fact-details">
+              <span class="fact-date" th:text="${hecho.fechaDelAcontecimiento}">Fecha</span>
+              <span class="fact-separator">•</span>
+              <span class="fact-location">Cargando ubicación...</span>
+            </div>
+          </div>
+          <button class="review-btn"
+                  type="button"
+                  th:onclick="|reviewRequest(${hecho.id},'/revisionHecho/')|">
+            Revisar
+          </button>
+        </div>
+      </th:block>
+    </div>
+
+    <!-- Botón Ver más solo si hay más de 10 -->
+    <div class="load-more-container" th:if="${#lists.size(hechos) > 10}">
+      <button id="loadMoreBtn"
+              class="load-more-btn"
+              type="button"
+              onclick="loadMoreFacts()">
+        Ver más
+      </button>
+    </div>
+  </div>
+</main>
+
+<th:block th:fragment="scripts">
+  <script th:src="@{/JS/botonVerMas.js}"></script>
+  <script th:src="@{/JS/redirect.js}"></script>
+
+  <script>
+    (async () => {
+      // Seleccionar todas las tarjetas de hechos
+      const factCards = document.querySelectorAll('.fact-card');
+
+      // Procesar cada tarjeta
+      for (const card of factCards) {
+        const latitud = card.dataset.lat?.trim();
+        const longitud = card.dataset.lon?.trim();
+        const locationSpan = card.querySelector('.fact-location');
+
+        if (!latitud || !longitud) {
+          locationSpan.textContent = 'Ubicación no disponible';
+          continue;
+        }
+
+        try {
+          const response = await fetch(
+                  `https://apis.datos.gob.ar/georef/api/ubicacion?lat=${latitud}&lon=${longitud}&aplanar=true&campos=estandar`,
+                  {
+                    method: 'GET',
+                    headers: {
+                      'Content-Type': 'application/json',
+                    }
+                  }
+          );
+
+          const data = await response.json();
+
+          if (data.ubicacion) {
+            const nuevaUbicacion = `${data.ubicacion.departamento_nombre}, ${data.ubicacion.provincia_nombre}`;
+            locationSpan.textContent = nuevaUbicacion;
+          } else {
+            locationSpan.textContent = 'Ubicación no encontrada';
+          }
+
+        } catch (error) {
+          console.error(`Error obteniendo ubicación para ${latitud}, ${longitud}:`, error);
+          locationSpan.textContent = `${latitud}, ${longitud}`;
+        }
+      }
+    })();
+  </script>
+</th:block>

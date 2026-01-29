@@ -1,0 +1,99 @@
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base ::html}">
+
+<th:block th:fragment="cssParticular">
+  <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/controlDeHechos/revisionHechoEliminacion.css}"/>
+</th:block>
+  <!-- CONTENIDO CENTRAL -->
+  <main class="main-content" th:fragment="contenido">
+    <div class="fact-review-container">
+      <!-- Sección del encabezado -->
+      <div class="fact-header">
+        <h1 class="fact-title" th:text="${titulo_hecho}"></h1>
+        <div class="fact-meta">
+          <button class="fact-tag"
+                  type="button"
+                  th:onclick="|reviewFact(${id_hecho},'/hechos/')|">
+            Ver hecho
+          </button>
+          <span class="fact-date" th:text="${fecha}"></span>
+        </div>
+      </div>
+
+      <!-- Sección del contenido/descripción -->
+      <div class="fact-content">
+        <div class="fact-description" th:text="${motivo}">
+
+        </div>
+      </div>
+
+      <!-- Sección de estado y acciones -->
+      <div class="status-section">
+        <div class="status-header">
+          <h2 class="status-title">Estado solicitud:<span class="status-value"  th:text="${estado}"> </span></h2>
+        </div>
+
+        <div class="status-actions">
+          <button class="status-btn" onclick="viewPreviousStates()">Ver estados anteriores</button>
+        </div>
+
+        <div class="action-buttons">
+          <button class="reject-btn" th:onclick="|rejectFact(${id_solicitud})|">Rechazar</button>
+          <button class="accept-btn" th:onclick="|acceptFact(${id_solicitud})|">Aceptar</button>
+        </div>
+      </div>
+    </div>
+  </main>
+<th:block th:fragment="scripts">
+  <script th:src="@{/JS/redirect.js}"></script>
+  <script>
+    function viewPreviousStates() {
+      console.log('Ver estados anteriores');
+      // Aquí puedes agregar la lógica para mostrar estados anteriores
+    }
+
+
+//
+    async function rejectFact(id_solicitud) {
+      const DTO = {
+        idUsuario:1,
+        idSolicitud: id_solicitud,
+        estado: 'RECHAZADA'
+      }
+      await fetch(`/solicitudEliminacion/${id_solicitud}/modificar`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DTO)
+      });
+      document.querySelector('.status-value').textContent = 'RECHAZADA';
+      alert('Solicitud rechazada');
+
+
+      setTimeout(() => {
+        window.location.href = '/eliminaciones';
+      }, 500);
+
+    }
+
+    async function acceptFact(id_solicitud) {
+      const DTO = {
+        idUsuario:-1,
+        idSolicitud: id_solicitud,
+        estado: 'ACEPTADA'
+      }
+      await fetch(`/solicitudEliminacion/${id_solicitud}/modificar`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(DTO)
+      });
+      document.querySelector('.status-value').textContent = 'ACEPTADA';
+      alert('Solicitud aceptada');
+
+
+      setTimeout(() => {
+        window.location.href = '/eliminaciones';
+      }, 500);
+    }
+  </script>
+</th:block>
+</html>

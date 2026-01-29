@@ -1,0 +1,33 @@
+@startuml
+
+class SolicitudEliminacion {
+    - idHecho:Integer
+    - fechaHoraEliminacion:LocalDateTime
+    - fuenteExterna:String
+}
+
+class DDSiTPAdapter {
+    +buscarHechos(): Mono<List<HechoOutputDTO>>
+    +solicitarEliminacionHecho(SolicitudEliminacionInputDTO solicitud): void
+    +buscarAdapter(String fuenteExterna):Boolean
+}
+class MetaMapAdapter {
+    +buscarHechos(): Mono<List<HechoOutputDTO>>
+    +buscarColecciones(): Mono<List<ColeccionOutputDTO>>
+    +buscarHechosDeColeccion(ColeccionInputDTO coleccionInputDTO): Mono<List<HechoOutputDTO>>
+    +solicitarEliminacionHecho(SolicitudEliminacionInputDTO solicitudEliminacionInputDTO): void
+    +buscarAdapter(String fuenteExterna):Boolean
+}
+
+Interface IAdapterExternalService {
+    buscarHechos(): Mono<List<HechoOutputDTO>>
+    solicitarEliminacionHecho(SolicitudEliminacionInputDTO solicitud): void
+    buscarAdapter(String fuenteExterna):Boolean
+}
+
+
+' ====== RELACIONES ======
+
+DDSiTPAdapter ..|> IAdapterExternalService
+MetaMapAdapter ..|> IAdapterExternalService
+@enduml

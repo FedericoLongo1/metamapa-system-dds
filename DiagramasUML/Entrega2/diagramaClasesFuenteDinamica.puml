@@ -1,0 +1,84 @@
+@startuml
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+' ====== CLASES ======
+
+class SolicitudDeModificacion {
+  -idSolicitud: Integer
+  -estadoActual: EstadoSolicitud
+  -historial: List<EstadoSolicitud>
+  -hecho: Hecho
+  -solicitante: (Integer: id_Usuario)
+  +aceptarSolicitud(Integer: id_Usuario): void
+  +rechazarSolicitud(Integer: id_Usuario): void
+  +pasaron7dias(): boolean
+}
+
+class EstadoSolicitud {
+  -estado: EstadoRevision
+  -fecha: LocalDateTime
+  -modificadoPor: (Integer: id_Usuario)
+}
+
+class Hecho {
+  -titulo: String
+  -descripcion: String
+  -categoria: Categoria
+  -lugarDelAcontecimiento: Lugar
+  -fechaDelAcontecimiento: LocalDate
+  -fechaDeCarga: LocalDate
+  -contenidoMultimedia: List<Multimedia>
+  -etiquetas: Set<ar.edu.utn.frba.dds.models.entities.Info.Etiqueta>
+  -vigente: Boolean
+  -idContribuyente: Integer
+}
+class Coordenada{
+  -latitud: Double
+  -longitud: Double
+}
+
+class Lugar {
+  -coordenada: Coordenada
+  -pais: String
+  -barrio: String
+}
+
+class Categoria {
+  -nombre: String
+}
+
+class Multimedia {
+  -path: String
+}
+
+class ar.edu.utn.frba.dds.models.entities.Info.Etiqueta {
+  -nombreEtiqueta: String
+}
+
+
+enum EstadoRevision {
+  ACEPTADO,
+  ACEPTADO_CON_SUGERENCIA,
+  RECHAZADO,
+  PENDIENTE,
+}
+
+' ====== RELACIONES ======
+
+
+Hecho --> Lugar
+Hecho --> Categoria
+Hecho -left-> "0..*" Multimedia
+Hecho --> ar.edu.utn.frba.dds.models.entities.Info.Etiqueta
+
+Lugar --> Coordenada
+
+SolicitudDeModificacion--> Hecho
+
+EstadoSolicitud --> SolicitudDeModificacion
+EstadoSolicitud --> EstadoRevision
+
+
+@enduml

@@ -1,0 +1,80 @@
+/* ====== FORMULARIO CREAR FUENTE ====== */
+
+.form-wrapper {
+  max-width: 500px;
+  margin: 3rem auto;
+  text-align: center;
+}
+
+.main-title {
+  font-family: var(--font-family-inter);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.create-form input,
+.create-form select {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  font-family: var(--font-family-inter);
+  outline: none;
+  transition: border 0.3s ease;
+}
+
+.create-form input:focus,
+.create-form select:focus {
+  border-color: var(--ColorFeli2);
+}
+
+/* Select con flechita */
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper select {
+  appearance: none;       /* quita flecha por defecto */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* Flecha custom */
+.select-wrapper::after {
+  content: "▼";
+  font-size: 0.9rem;
+  color: #555;
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Botón Crear */
+.submit-btn {
+  width: 100%;
+  padding: 0.9rem;
+  background-color: var(--ColorTerciario); /* mismo violeta */
+  color: var(--Blanco);
+  font-size: 1rem;
+  font-family: var(--font-family-inter);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.submit-btn:hover {
+  background-color: var(--ColorFeli2); /* un poco más claro al pasar */
+}

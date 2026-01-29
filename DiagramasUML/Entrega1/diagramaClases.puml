@@ -1,0 +1,181 @@
+@startuml
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+' ====== CLASES ======
+
+class Usuario {
+  -nombre: String
+  -apellido: String
+  -fechaNacimiento: Date
+  -rol: Tipo_Usuario
+  +esMayorDeEdad():Boolean
+}
+
+enum Tipo_Usuario {
+  CONTRIBUYENTE
+  ADMINISTRADOR
+}
+
+class SolicitudDeEliminacion {
+  -estadoActual: EstadoSolicitud
+  -historial: List<EstadoSolicitud>
+  -motivo: Motivo
+  -hecho: Hecho
+  -solicitante: Usuario
+  +aceptarSolicitud(administrador: Usuario): void
+  +rechazarSolicitud(administrador: Usuario): void
+  +pasaron24Horas(): boolean
+  +esAdecuadamenteFundada(String motivo):void
+}
+
+class Motivo{
+-motivo: String
+}
+
+
+class EstadoSolicitud {
+  -estado: SolicitudEstado
+  -fecha: LocalDateTime
+  -modificadoPor: Usuario
+}
+
+class Hecho {
+  -titulo: String
+  -descripcion: String
+  -categoria: String
+  -lugarDelAcontecimiento: Lugar
+  -fechaDelAcontecimiento: LocalDate
+  -fechaDeCarga: LocalDate
+  -origen: Origen
+  -fuenteEstatica: FuenteEstatica
+  -contenidoMultimedia: List<Multimedia>
+  -etiquetas: Set<ar.edu.utn.frba.dds.models.entities.Info.Etiqueta>
+  -vigente: Boolean
+  +agregarEtiqueta(unaEtiqueta: ar.edu.utn.frba.dds.models.entities.Info.Etiqueta)
+}
+
+class Lugar {
+  -latitud: Double
+  -longitud: Double
+  -pais: String
+  -barrio: String
+}
+
+class Categoria {
+  -nombre: String
+}
+
+class Multimedia {
+  -path: String
+}
+
+class ar.edu.utn.frba.dds.models.entities.Info.Etiqueta {
+  -nombreEtiqueta: String
+}
+
+enum Origen {
+  MANUAL
+  DATASET
+  CONTRIBUYENTE
+}
+
+interface Filtro {
+  +filtrar(ValueObjectHecho hecho): Boolean
+}
+
+class ImplementacionFiltro {
+  -hechoBase: ValueObjectHecho
+  +filtrar(hecho: ValueObjectHecho): Boolean
+  +compararCon(hecho: ValueObjectHecho): Boolean
+  +compararTitulo(hecho: ValueObjectHecho): Boolean
+  +compararDescripcion(hecho: ValueObjectHecho): Boolean
+  +compararCategoria(hecho: ValueObjectHecho): Boolean
+  +compararFecha(hecho: ValueObjectHecho): Boolean
+}
+
+class ValueObjectHecho {
+  -titulo: String
+  -descripcion: String
+  -categoria: String
+  -fechaDelAcontecimiento: LocalDate
+}
+
+interface Criterio {
+  +cumpleCriterio(Hecho hecho): boolean
+}
+
+class Coleccion {
+  -titulo: String
+  -descripcion: String
+  -criterioDePertenencia: Criterio
+  -hechos: List<Hecho>
+  -fuenteVinculada: FuenteEstatica
+  +agregarHechosDesdeFuente(): void
+  +agregarHecho(hecho:Hecho): void
+  +eliminarHechos(hecho:Hecho): void
+  +filtrarHechosAlmacenados(): void
+  +filtrarHechosPorBusqueda(filtro:Filtro): List<Hecho>
+}
+
+class FuenteEstatica {
+  -path: String
+  +obtenerHechos(List<Criterio> criterios): List<Hecho>
+  +obtenerHechos(): List<Hecho>
+}
+
+Interface Archivo{
++read(path: String): List<Map<String,String>>
+}
+
+class CSVAdapter {
+  +estructura: List<String>
+  +read(path: String): List<Map<String,String>>
+}
+
+class CargaCSV {
+  +readDataLineByLine(file: String, parametros: String[] ): List<Map<String,String>>
+}
+
+enum Estados_Posibles {
+  ACEPTADA
+  PENDIENTE
+  RECHAZADA
+}
+
+' ====== RELACIONES ======
+
+Usuario --> Tipo_Usuario
+Usuario --> Hecho
+Usuario --> Coleccion
+
+Usuario <-left-SolicitudDeEliminacion
+SolicitudDeEliminacion --> Hecho
+Motivo <-- SolicitudDeEliminacion
+
+EstadoSolicitud --> SolicitudDeEliminacion
+EstadoSolicitud --> Estados_Posibles
+EstadoSolicitud --> Usuario
+
+Hecho --> Lugar
+Hecho --> Categoria
+Hecho -left-> "0..*" Multimedia
+Hecho --> FuenteEstatica
+Hecho --> ar.edu.utn.frba.dds.models.entities.Info.Etiqueta
+Hecho --> Origen
+
+Filtro <|-- ImplementacionFiltro
+ImplementacionFiltro --> ValueObjectHecho
+
+Coleccion --> "0..*" Hecho
+Coleccion --> FuenteEstatica
+Coleccion --> Filtro
+Coleccion --> ValueObjectHecho
+Coleccion --> Criterio
+
+Archivo <---FuenteEstatica
+CSVAdapter --|> Archivo
+CargaCSV <-- CSVAdapter
+
+@enduml

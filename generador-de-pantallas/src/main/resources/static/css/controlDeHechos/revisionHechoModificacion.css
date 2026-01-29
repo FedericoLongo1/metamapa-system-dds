@@ -1,0 +1,123 @@
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.revision-container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.main-title {
+  font-family: var(--font-family-inter);
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* ===== CARD ===== */
+.info-card {
+  background: var(--Blanco);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.card-header {
+  background: var(--ColorFeliNavBar);
+  padding: 0.8rem 1rem;
+  border-radius: 8px 8px 0 0;
+  margin: -1.5rem -1.5rem 1rem -1.5rem;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-family: var(--font-family-inter);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-rgb-75-75-75);
+}
+
+.card-body h4 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.detail-item {
+  margin-bottom: 0.8rem;
+  font-size: 0.95rem;
+  color: var(--text-rgb-75-75-75);
+}
+
+.detail-item strong {
+  margin-right: 0.3rem;
+}
+
+.detail-item ul {
+  margin: 0.5rem 0 0 1.5rem;
+}
+
+/* ===== SUGERENCIAS ===== */
+.sugerencias-section h2 {
+  font-family: var(--font-family-inter);
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: var(--text-rgb-75-75-75);
+}
+
+.sugerencias-section .opcional {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: gray;
+}
+
+.sugerencias-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.sugerencias-form input {
+  padding: 0.7rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: var(--font-family-inter);
+  font-size: 1rem;
+}
+
+/* ===== BOTONES ===== */
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.btn {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-family: var(--font-family-inter);
+}
+
+.btn-rechazar {
+  background: var(--ColorSecundario);
+  color: var(--Blanco);
+}
+
+.btn-rechazar:hover {
+  background: #c9302c;
+}
+
+.btn-aceptar {
+  background: var(--BotonEditar);
+  color: var(--Blanco);
+}
+
+.btn-aceptar:hover {
+  background: #00796b;
+}

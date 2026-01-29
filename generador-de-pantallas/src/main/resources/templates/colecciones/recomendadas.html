@@ -1,0 +1,34 @@
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base :: html}">
+
+<link rel="stylesheet" th:href="@{/css/colecciones/colecciones.css}" th:fragment="cssParticular"/>
+
+<main th:fragment="contenido" class="main-content">
+    <div class="cards-container">
+        <div class="cards-grid" th:if="${!#lists.isEmpty(colecciones)}">
+            <div th:each="col : ${colecciones}" class="disaster-card-wrapper">
+
+                <a th:href="@{'/coleccion/' + ${col.handle}}"
+                   class="disaster-card"
+                   role="button"
+                   tabindex="0"
+                   aria-label="Abrir colección"
+                   onkeydown="if(event.key==='Enter' || event.key===' '){ this.click(); }">
+
+                    <div class="card-image"
+                         th:style="'background-image: url(\'' +
+            (${col.portada != null} ? ${col.portada} : @{/images/imagen_default_colecciones.png}) +
+            '\')'">
+                        <div class="card-overlay">
+                            <h3 class="card-title" th:text="${col.titulo}">Título de colección</h3>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block th:fragment="scripts">
+</th:block>
+</html>

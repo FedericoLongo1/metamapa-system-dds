@@ -1,0 +1,511 @@
+:root {
+  --form-background: rgba(255, 192, 203, 0.3);
+  --form-overlay: rgba(255, 255, 255, 0.8);
+  --text-white: rgba(255, 255, 255, 1);
+
+}
+
+/* CSS Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  background: linear-gradient(135deg, rgba(255, 192, 203, 0.3) 0%, rgba(255, 228, 225, 0.5) 100%);
+  font-family: var(--font-family-inter);
+}
+
+body {
+  min-height: 100vh;
+}
+
+.text-white {
+  color: var(--text-white);
+}
+
+.text-rgb-75-75-75 {
+  color: var(--text-rgb-75-75-75);
+}
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg, rgba(255, 192, 203, 0.3) 0%, rgba(255, 228, 225, 0.5) 100%);
+  padding-bottom: 4rem;
+}
+
+.form-container {
+  background: var(--form-overlay);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.form-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text-rgb-75-75-75);
+  margin-bottom: 2rem;
+  text-align: left;
+  font-family: var(--font-family-helvetica);
+}
+
+.hecho-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* FORM GROUPS */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-rgb-75-75-75);
+  font-family: var(--font-family-helvetica);
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  padding: 0.75rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: var(--font-family-inter);
+  background: #ffffff;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--ColorFeli2);
+  background: #ffffff;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 2px rgba(17, 138, 178, 0.2);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-select {
+  cursor: pointer;
+}
+
+.date-input {
+  cursor: pointer;
+}
+
+/* QUESTION SECTIONS */
+.question-section {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 1rem 0;
+}
+
+.question-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-rgb-75-75-75);
+  margin-bottom: 1rem;
+  font-family: var(--font-family-helvetica);
+}
+
+.question-textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: var(--font-family-inter);
+  background: #ffffff;
+  resize: vertical;
+  min-height: 80px;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.question-textarea:focus {
+  outline: none;
+  border-color: var(--ColorFeli2);
+  background: #ffffff;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 2px rgba(17, 138, 178, 0.2);
+}
+
+/* FILE UPLOAD AREA */
+.file-upload-area {
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.file-upload-area:hover {
+  border-color: var(--ColorFeli2);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.upload-icon {
+  font-size: 2.5rem;
+  color: var(--ColorFeli2);
+  margin-bottom: 1rem;
+}
+
+.upload-text {
+  color: var(--text-rgb-75-75-75);
+  font-size: 1rem;
+  font-family: var(--font-family-inter);
+}
+
+.file-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* SUBMIT BUTTON */
+.submit-button {
+  background: var(--ColorTerciario);
+  color: var(--Blanco);
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: var(--font-family-helvetica);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+  align-self: center;
+  min-width: 150px;
+}
+
+.submit-button:hover {
+  background: rgba(66, 56, 109, 0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(66, 56, 109, 0.3);
+}
+
+.submit-button:active {
+  transform: translateY(0);
+}
+/* ========================================= */
+/* == CSS DEL MODAL INTEGRADO CON TU DISEÑO == */
+/* ========================================= */
+
+/* El fondo oscuro y semi-transparente que cubre la página */
+.modal-overlay {
+  position: fixed; /* Fijo en la pantalla */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(50, 50, 50, 0.7); /* Un gris oscuro translúcido */
+  backdrop-filter: blur(5px); /* Efecto "vidrio esmerilado" sobre el fondo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  animation: fadeIn 0.3s forwards;
+}
+
+/* El contenedor principal del modal, la tarjeta blanca */
+.modal-content {
+  background: white; /* Fondo blanco sólido para máxima legibilidad */
+  padding: 2.5rem;
+  border-radius: 20px; /* Mismo radio que tu .form-container */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2); /* Sombra más pronunciada */
+  text-align: center;
+  max-width: 480px;
+  width: 90%;
+  transform: translateY(20px); /* Empieza un poco abajo para la animación */
+  opacity: 0;
+  animation: slideUpFadeIn 0.4s 0.1s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+  font-family: var(--font-family-inter); /* Hereda tu fuente principal */
+}
+
+/* El título del modal: "¡Hecho compartido con éxito!" */
+.modal-content h2 {
+  font-family: var(--font-family-helvetica); /* Usa tu fuente de títulos */
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #333; /* Un color oscuro para el texto */
+  margin-top: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+/* El párrafo de texto secundario */
+.modal-content p {
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+/* El icono de check verde */
+.success-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 1rem auto;
+}
+.success-icon svg {
+  width: 100%;
+  display: block;
+}
+.success-icon circle,
+.success-icon path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw 0.8s ease-in-out forwards;
+}
+.success-icon path {
+  animation-delay: 0.3s;
+}
+
+/* Contenedor de los botones */
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem; /* Espacio entre botones */
+  flex-wrap: wrap; /* Para que los botones se apilen en pantallas pequeñas */
+}
+
+/* Estilo base para los botones del modal, heredando tu .submit-button */
+.btn {
+  border: none;
+  padding: 0.8rem 1.5rem; /* Un poco más pequeños que el de submit */
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-family-helvetica);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* Botón primario (Ver el Hecho) */
+.btn-primary {
+  background-color: var(--ColorTerciario, #42386D); /* Usa tu color terciario, con un fallback */
+  color: var(--Blanco, #FFFFFF);
+}
+.btn-primary:hover {
+  background-color: rgba(66, 56, 109, 0.9); /* Aclara tu color de hover */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(66, 56, 109, 0.3);
+}
+
+/* Botón secundario (Crear otro Hecho) */
+.btn-secondary {
+  background-color: #f0f0f0;
+  color: #555;
+  border: 1px solid #ddd;
+}
+.btn-secondary:hover {
+  background-color: #e6e6e6;
+  border-color: #ccc;
+}
+
+
+/* --- Animaciones --- */
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes slideUpFadeIn {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Animación para dibujar el icono de check */
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .navbar .logo img {
+    margin-left: 1rem;
+    height: 50px;
+  }
+  
+  .search-container {
+    margin-left: 2rem;
+    margin-right: 2rem;
+    min-width: 200px;
+  }
+  
+  .user-icon a {
+    margin-right: 1rem;
+  }
+  
+  .form-container {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+  
+  .form-title {
+    font-size: 1.5rem;
+  }
+  
+  .footer-left {
+    margin-left: 1rem;
+  }
+  
+  .footer-logo {
+    margin-left: 1rem;
+  }
+  
+  .footer-icons {
+    margin-left: 1rem;
+  }
+}
+/* Contenedor de etiquetas */
+#etiquetas-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem; /* espacio entre inputs */
+  margin-bottom: 1rem;
+}
+
+/* Inputs de etiquetas */
+#etiquetas-container .form-input {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efecto al enfocar */
+#etiquetas-container .form-input:focus {
+  border-color: var(--ColorFeli2, #118ab2);
+  box-shadow: 0 0 0 2px rgba(17, 138, 178, 0.2);
+  outline: none;
+}
+
+/* Botón de agregar etiqueta */
+#add-etiqueta-btn {
+  align-self: flex-start;
+  background-color: var(--ColorTerciario, #42386D);
+  color: var(--Blanco, #fff);
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+#add-etiqueta-btn:hover {
+  background-color: rgba(66, 56, 109, 0.9);
+  transform: translateY(-1px);
+}
+
+#add-etiqueta-btn:active {
+  transform: translateY(0);
+}
+
+
+/*Css para preview file image*/
+.file-preview {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.file-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.file-list li {
+  background-color: #f2f2f2;
+  padding: 0.4rem 0.8rem;
+  margin-bottom: 0.3rem;
+  border-radius: 4px;
+  font-family: var(--font-family-inter);
+}
+
+/*mapa*/
+
+  .ubicacion-section {
+    margin-top: 1.5rem;
+  }
+#map {
+  height: 400px;
+  width: 100%;
+}
+  .map-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: var(--ColorTerciario, #42386D);
+  }
+
+  .map-subtitle {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.8rem;
+  }
+
+  .map-search {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+  }
+
+  .map-container {
+    height: 400px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-bottom: 0.8rem;
+  }
+
+  .direccion-box {
+    padding: 0.6rem 1rem;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    color: #333;
+  }

@@ -1,0 +1,34 @@
+@startuml
+left to right direction
+' Definimos los componentes
+component "Fuente Estática" as FE
+component "Fuente Dinámica" as FD
+component "Fuente Proxy" as FP
+component "Agregador" as AG
+
+cloud {
+  [Servicio Externo]
+}
+
+' Interfaces HTTP-API REST
+interface "HTTP-API REST" as I_FE
+interface "HTTP-API REST" as I_FD
+interface "HTTP-API REST" as I_FP
+
+interface "HTTPS-API REST" as I_FF
+interface "HTTPS-API REST" as I_FC
+
+' Relaciones
+FE -- [I_FE]
+FD -- [I_FD]
+FP -- [I_FP]
+AG -- [I_FC]
+[Servicio Externo]-- [I_FF]
+
+I_FE <-- AG
+I_FD <-- AG
+I_FP <-- AG
+I_FF <-- FP
+
+
+@enduml

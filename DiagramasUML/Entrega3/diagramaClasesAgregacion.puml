@@ -1,0 +1,191 @@
+@startuml
+left to right direction
+skinparam linetype ortho
+
+' ====== CLASES ======
+
+class SolicitudDeEliminacion {
+  -estadoActual: EstadoSolicitud
+  -historial: List<EstadoSolicitud>
+  -motivo: Motivo
+  -hecho: Hecho
+  +cambiarEstado(Estados_Posibles estado, Integer Id_administrador)
+}
+
+class Motivo{
+-motivo: String
+}
+
+class EstadoSolicitud {
+  -estado: Estados_Posibles
+  -fecha: LocalDateTime
+  -modificadoPor: (Integer: id_Usuario)
+  +EstadoSolicitud(Estados_Posibles estado, Integer Id_administrador)
+}
+
+class Hecho {
+  -id: Integer
+  -idOrigen: Integer
+  -titulo: String
+  -descripcion: String
+  -categoria: Categoria
+  -lugarDelAcontecimiento: Lugar
+  -fechaDelAcontecimiento: LocalDate
+  -fechaDeCarga: LocalDate
+  -fechaDeModificacion:LocalDate 
+  -fuente: Fuente
+  -nombreArchivo: String
+  -contenidoMultimedia: List<Multimedia>
+  -etiquetas: Set<ar.edu.utn.frba.dds.models.entities.Info.Etiqueta>
+  -vigente: Boolean
+  +cambiarVigencia(estado:Boolean)
+  +estaVigente(): Boolean
+}
+
+class Coordenada{
+  -latitud: Double
+  -longitud: Double
+}
+
+class Lugar {
+  -coordenada: Coordenada
+  -pais: String
+  -barrio: String
+}
+
+
+class Categoria {
+  -nombre: String
+}
+
+class Multimedia {
+  -path: String
+}
+
+
+interface Criterio {
+  +getNombre(): String
+  +getDescripcion(): String
+  +cumpleCriterio(Hecho hecho): boolean
+}
+
+class Coleccion {
+  -handle: String
+  -titulo: String
+  -descripcion: String
+  -criterioDePertenencia: List<Criterio>
+  -hechos: List<Hecho>
+  -fuentes: List<Fuente>
+  -consenso: Consenso
+  -hechosConsensuados: List<Hecho>
+  +agregarHecho(hecho:Hecho)
+  +eliminarHechos(hecho:Hecho)
+  +obtenerHechos(): List<Hecho>
+  +actualizarhechos(hechos: List<Hecho>)
+  +pertenece(hecho: Hecho): boolean
+  +setCriteriosDePertenencia(criterios: List<Criterio>)
+  +cambiarFuentes(fuentes: Lista<Fuente>)
+  +actualizarHechosConsensuados()
+  +obtenerHechosConsensuados(): List<Hecho>
+}
+
+abstract Consenso{
+
++ejecutarAlgoritmo(List<Fuente>, List<Hecho>): List<Hecho>
++contarApariciones(List<Hecho>): Map<Hecho, Integer>
++esElMismoHecho(Hecho, Hecho): Boolean
++#abstract hechosConsensuados(Map<Hecho, Integer>, Integer): Set<Hecho>
+}
+
+class Absoluta{
++hechosConsensuados(Map<Hecho, Integer>, Integer): Set<Hecho>
+}
+
+class Default{
++hechosConsensuados(Map<Hecho, Integer>, Integer): Set<Hecho>
+}
+
+class MayoriaSimple{
++hechosConsensuados(Map<Hecho, Integer>, Integer): Set<Hecho>
+}
+
+class MultiplesMenciones{
++hechosConsensuados(Map<Hecho, Integer>, Integer): Set<Hecho>
+}
+
+
+enum Estados_Posibles {
+  ACEPTADA
+  PENDIENTE
+  RECHAZADA
+}
+
+abstract Fuente {
+- url: String
+- tipo: TipoFuente
+- hechos: List<Hecho>
++ getURL()
++{abstract}hechosDesdeFuente(client: WebClient, nombreDeArchivo: String): List<Hecho>
++{abstract}buscarHechosActualizadosRecientemente(client: WebClient): List<Hecho>
++{abstract}actualizarVigenciaHecho(client: WebClient, soliDeEliminacion: solicitudDeEliminacion)
++actualizarHechos(hechos: List<Hecho>)
+
+}
+
+class FuenteEstatica{
++hechosDesdeFuente(client: WebClient, nombreDeArchivo: String): List<Hecho>
++buscarHechosActualizadosRecientemente(client: WebClient): List<Hecho>
++actualizarVigenciaHecho(client: WebClient, soliDeEliminacion: solicitudDeEliminacion)
+}
+
+class FuenteDinamica{
++hechosDesdeFuente(client: WebClient, nombreDeArchivo: String): List<Hecho>
++buscarHechosActualizadosRecientemente(client: WebClient): List<Hecho>
++actualizarVigenciaHecho(client: WebClient, soliDeEliminacion: solicitudDeEliminacion)
+}
+
+class FuenteProxy{
++hechosDesdeFuente(client: WebClient, nombreDeArchivo: String): List<Hecho>
++buscarHechosActualizadosRecientemente(client: WebClient): List<Hecho>
++actualizarVigenciaHecho(client: WebClient, soliDeEliminacion: solicitudDeEliminacion)
+}
+
+enum TipoFuente {
+  ESTATICA
+  DINAMICA
+  PROXY
+}
+
+' ====== RELACIONES ======
+Consenso <|-- Absoluta
+Consenso <|-- MayoriaSimple
+Consenso <|-- Default
+Consenso <|-- MultiplesMenciones
+Coleccion o-- Consenso
+
+
+SolicitudDeEliminacion --> Hecho
+Motivo --o SolicitudDeEliminacion
+
+EstadoSolicitud --o SolicitudDeEliminacion
+EstadoSolicitud --> Estados_Posibles
+
+Lugar --> Coordenada
+
+Hecho --> Lugar
+Hecho --> Categoria
+Hecho -left-> "0..*" Multimedia
+Hecho --> Fuente
+
+
+Coleccion *-- "0..*" Hecho
+Coleccion *-- Criterio
+Coleccion *-- "0..*" Fuente
+
+Fuente <|-- FuenteEstatica
+Fuente <|-- FuenteDinamica
+Fuente <|-- FuenteProxy
+Fuente --> TipoFuente
+Fuente o-- Hecho
+
+@enduml

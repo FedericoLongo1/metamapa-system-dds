@@ -1,0 +1,80 @@
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base ::html}">
+
+<th:block th:fragment="cssParticular">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+  <link rel="stylesheet" th:href="@{/css/hechos/misHechos.css}" />
+</th:block>
+
+<main th:fragment="contenido" class="main-content">
+  <div class="page">
+    <div class="page-inner">
+
+      <div class="page-header">
+        <h1 class="page-title">Mis Hechos</h1>
+        <a th:href="@{/subirHecho}" class="btn-primario">
+          Subir Hecho
+        </a>
+      </div>
+
+      <div th:if="${#lists.isEmpty(hechos)}" class="alert alert-info" role="alert">
+        Aún no tienes hechos cargados. Crea tu primer hecho con el botón de <strong>"Subir Hecho"</strong>.
+      </div>
+
+      <section class="cards-grid">
+
+        <th:block th:each="hecho : ${hechos}">
+          <article class="card">
+            <div class="card-media" role="img"
+                 th:style="${hecho.getContenidoMultimedia().size() > 0} ?
+                   'background-image: url(' + ${dinamica} + '/hechos/multimedia/' + ${hecho.getContenidoMultimedia().get(0)} + ')' :
+                   'background-image: url(/images/imagen_default_colecciones.png)'"
+                 th:aria-label="${hecho.titulo}">
+            </div>
+
+            <div class="card-body">
+              <span class="cat" th:text="${hecho.categoria}">CATEGORIA</span>
+              <h3 class="card-title" th:text="${hecho.titulo}">Título del Hecho</h3>
+              <p class="card-text" th:text="${hecho.descripcion}">Descripción del hecho...</p>
+
+              <div class="card-actions">
+                <a th:href="@{/hechos/misHechos/{id}(id=${hecho.id})}" class="btn btn-verMas">Ver más</a>
+                <a th:href="@{/hechos/{id}(id=${hecho.id})}" class="btn btn-editar">Editar</a>
+                <a th:href="@{/hechos/{id}(id=${hecho.id})}" class="btn btn-eliminar">Eliminar</a>
+              </div>
+            </div>
+          </article>
+        </th:block>
+      </section>
+
+      <nav class="pagination" aria-label="Paginación" th:if="${pagina.totalPages > 0}">
+        <th:block th:unless="${pagina.number == 0}">
+          <a class="page-btn" th:href="@{'/misHechos'(id_contribuyente=${idContribuyente}, page=${pagina.number - 1}, size=${pagina.size})}"><i class="fa-solid fa-chevron-left"></i></a>
+        </th:block>
+        <th:block th:if="${pagina.number >= 2}">
+          <a class="page-dot" th:href="@{'/misHechos'(id_contribuyente=${idContribuyente}, page=0, size=${pagina.size})}">1</a>
+          <span class="page-ellipsis">...</span>
+        </th:block>
+        <th:block th:each="i : ${#numbers.sequence(-1, 1)}">
+          <a class="page-dot"
+             th:if="${pagina.number + i >= 0 && pagina.number + i <= pagina.totalPages - 1}"
+             th:href="@{'/misHechos'(id_contribuyente=${idContribuyente}, page=${pagina.number + i}, size=${pagina.size})}"
+             th:classappend="${i == 0} ? ' is-active'">
+            <span th:text="${pagina.number + i + 1}">1</span>
+          </a>
+        </th:block>
+        <th:block th:if="${pagina.number <= pagina.totalPages - 3}">
+          <span class="page-ellipsis">...</span>
+          <a class="page-dot" th:href="@{'/misHechos'(id_contribuyente=${idContribuyente}, page=${pagina.totalPages - 1}, size=${pagina.size})}" th:text="${pagina.totalPages}">Last</a>
+        </th:block>
+        <th:block th:unless="${pagina.number + 1 == pagina.totalPages || pagina.totalPages == 0}">
+          <a class="page-btn" th:href="@{'/misHechos'(id_contribuyente=${idContribuyente}, page=${pagina.number + 1}, size=${pagina.size})}"><i class="fa-solid fa-chevron-right"></i></a>
+        </th:block>
+      </nav>
+
+    </div>
+  </div>
+</main>
+
+<th:block th:fragment="scripts"></th:block>
+
+</html>

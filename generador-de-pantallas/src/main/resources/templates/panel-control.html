@@ -1,0 +1,121 @@
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base ::html}">
+
+<th:block th:fragment="cssParticular">
+    <link href="https://fonts.googleapis.com/css?family=Inter&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/panel-control.css}"/>
+</th:block>
+
+<main class="main-content" th:fragment="contenido">
+    <div class="panel-container">
+        <h1 class="panel-title">Panel de control</h1>
+
+        <div class="panel-grid">
+
+            <div class="panel-card">
+                <h2 class="card-title">Revisar hechos nuevos</h2>
+                <a th:href="@{/manejo/hechos-pendientes}" class="card-button">Ver hechos</a>
+            </div>
+
+            <div class="panel-card">
+                <h2 class="card-title">Solicitudes de modificación</h2>
+                <a th:href="@{/modificacionesPendientes}" class="card-button">Ver solicitudes</a>
+            </div>
+
+            <div class="panel-card">
+                <h2 class="card-title">Solicitudes de eliminación</h2>
+                <a th:href="@{/eliminaciones}" class="card-button">Ver solicitudes</a>
+            </div>
+
+            <div class="panel-card">
+                <h2 class="card-title">Registrar y editar fuentes</h2>
+                <a th:href="@{/fuente}" class="card-button">Ver fuentes</a>
+            </div>
+
+            <div class="panel-card">
+                <h2 class="card-title">Crear y editar colecciones</h2>
+                <a th:href="@{/coleccion}" class="card-button">Ver colecciones</a>
+            </div>
+
+            <div class="panel-card">
+                <h2 class="card-title">Importar Hechos desde CSV</h2>
+                <a th:href="@{/subirHechosCSV}" class="card-button">Importar CSV</a>
+            </div>
+
+        </div>
+
+        <hr class="stats-separator"/>
+
+        <h2 class="stats-title">Estadísticas del Sistema</h2>
+
+        <h3 class="stats-subtitle">Análisis Detallado</h3>
+        <div class="detailed-stats-grid">
+
+            <div class="detailed-col-left">
+
+                <div class="stat-card-large stat-top-cat">
+                    <h4 class="card-title-detailed">🏆 Categoría con Más Hechos</h4>
+                    <div class="top-stat-content">
+                        <p class="top-stat-value" th:text="${categoriaTop.cantidad}">0</p>
+                        <p class="top-stat-label" th:text="${categoriaTop.categoria}">Sin datos</p>
+                    </div>
+                </div>
+
+                <div class="stat-card-large stat-spam">
+                    <h4 class="card-title-detailed">🚨 Resumen de Solicitudes (Spam)</h4>
+                    <div class="spam-content">
+                        <p>Total: <span th:text="${spamResumen.totales}">0</span></p>
+                        <p>Spam: <span th:text="${spamResumen.spam}">0</span></p>
+                        <p class="spam-percent" th:text="${#numbers.formatDecimal(spamResumen.porcentajeSpam, 1, 1) + '%'}">0.0%</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detailed-col-right">
+                <div class="stat-panel">
+                    <h4 class="card-title-detailed">⏱️ Hora Pico de Creación (Top por Categoría)</h4>
+                    <ul class="stat-list">
+                        <li th:each="hora : ${horasTop}" class="stat-item">
+                            <span class="stat-item-label" th:text="${hora.categoria}"></span>
+                            <span class="stat-item-value" th:text="${hora.horaDelDia} + 'hs (' + ${hora.cantidad} + ' hechos)'"></span>
+                        </li>
+                        <li th:if="${#lists.isEmpty(horasTop)}" class="stat-item no-data">Sin datos disponibles.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="stats-subtitle geo-subtitle">Distribución Geográfica</h3>
+        <div class="geo-stats-grid">
+
+            <div class="stat-panel">
+                <h4 class="card-title-detailed">📍 Provincia Top por Categoría</h4>
+                <ul class="stat-list">
+                    <li th:each="prov : ${provinciaCategoriaTop}" class="stat-item">
+                        <span class="stat-item-label" th:text="${prov.categoria}"></span>
+                        <span class="stat-item-value" th:text="${prov.provincia}"></span>
+                    </li>
+                    <li th:if="${#lists.isEmpty(provinciaCategoriaTop)}" class="stat-item no-data">Sin datos disponibles.</li>
+                </ul>
+            </div>
+
+            <div class="stat-panel">
+                <h4 class="card-title-detailed">🗺️ Provincia Top por Colección</h4>
+                <ul class="stat-list">
+                    <li th:each="prov : ${provinciaColeccionTop}" class="stat-item">
+                        <span class="stat-item-label" th:text="${prov.coleccionHandle}"></span>
+                        <span class="stat-item-value" th:text="${prov.provincia}"></span>
+                    </li>
+                    <li th:if="${#lists.isEmpty(provinciaColeccionTop)}" class="stat-item no-data">Sin datos disponibles.</li>
+                </ul>
+            </div>
+
+            <div class="stat-panel panel-download">
+                <h4 class="card-title-detailed">📄 Informe Completo</h4>
+                <p>Descarga un archivo ZIP con todos los datos detallados.</p>
+                <a th:href="@{'http://localhost:8084/informeEstadisticas'}" class="card-button">Descargar ZIP</a>            </div>
+        </div>
+
+    </div>
+</main>
+<th:block th:fragment="scripts"></th:block>
+</html>

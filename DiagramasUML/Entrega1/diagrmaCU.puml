@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+
+actor Contribuyente as C
+actor Visualizador as V
+actor Administrador as A
+
+rectangle " " {
+
+    (Ver hechos de una colección) as UC1
+    (Subir un hecho/información) as UC2
+    (Solicitar la eliminación de un hecho) as UC3
+    (Crear una colección) as UC4
+    (Importar hechos desde un archivo) as UC5
+    (Gestionar solicitud de eliminación de hecho) as UC6
+    (Etiquetar y revisar hecho) as UC7
+    (Filtrar hechos) as UC8
+
+    V --> UC1
+    V --> UC2
+    C --> UC3
+    C -|> V
+
+    A --> UC4
+    A --> UC5
+    A --> UC6
+    A --> UC7
+
+    UC1 <|.. UC8 : <<extend>>
+}
+@enduml

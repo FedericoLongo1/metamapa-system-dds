@@ -1,0 +1,462 @@
+:root{
+  --form-background: rgba(255, 192, 203, 0.3);
+  --form-overlay: rgba(255, 255, 255, 0.8);
+}
+
+html, body{
+  background: linear-gradient(135deg, rgba(255, 192, 203, 0.3) 0%, rgba(255, 228, 225, 0.5) 100%);
+}
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+  background: linear-gradient(135deg, rgba(255, 192, 203, 0.3) 0%, rgba(255, 228, 225, 0.5) 100%);
+  padding-bottom: 4rem;
+}
+
+.content-wrapper {
+  display: flex;
+  gap: 2rem;
+  max-width: 1200px;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.form-container {
+  background: var(--form-overlay);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 700px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.sidebar-container {
+  flex: 1;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.form-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text-rgb-75-75-75);
+  margin-bottom: 2rem;
+  text-align: left;
+  font-family: var(--font-family-helvetica);
+}
+
+.coleccion-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* FORM GROUPS */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-rgb-75-75-75);
+  font-family: var(--font-family-helvetica);
+}
+
+.form-input,
+.form-textarea {
+  padding: 0.75rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: var(--font-family-inter);
+  background: #ffffff;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.form-select {
+  padding: 0.75rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: var(--font-family-inter);
+  background: #ffffff;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  max-width: 40%;
+}
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--ColorFeli2);
+  background: #ffffff;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1), 0 0 0 2px rgba(17, 138, 178, 0.2);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 200px;
+}
+
+.form-select {
+  cursor: pointer;
+}
+
+/* SIDEBAR SECTIONS */
+.selection-section {
+  background: var(--form-overlay);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.section-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-rgb-75-75-75);
+  margin-bottom: 1.5rem;
+  font-family: var(--font-family-helvetica);
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  min-height: 80px;
+  align-content: flex-start;
+}
+
+/* TAGS */
+.tag {
+  background: var(--ColorTerciario);
+  color: var(--Blanco);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-family: var(--font-family-inter);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: default;
+  transition: all 0.2s ease;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+.tag:hover {
+  background: rgba(66, 56, 109, 0.8);
+  transform: translateY(-1px);
+}
+
+.tag-close {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  transition: background 0.2s ease;
+  flex-shrink: 0;
+}
+
+.tag-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* SUBMIT BUTTON */
+.submit-button {
+  background: var(--ColorTerciario);
+  color: var(--Blanco);
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: var(--font-family-helvetica);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: auto;
+  align-self: center;
+  min-width: 180px;
+}
+
+.submit-button:hover {
+  background: rgba(66, 56, 109, 0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(66, 56, 109, 0.3);
+}
+
+.submit-button:active {
+  transform: translateY(0);
+}
+/* ========================================= */
+/* == CSS DEL MODAL INTEGRADO CON TU DISEÑO == */
+/* ========================================= */
+
+/* El fondo oscuro y semi-transparente que cubre la página */
+.modal-overlay {
+  position: fixed; /* Fijo en la pantalla */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(50, 50, 50, 0.7); /* Un gris oscuro translúcido */
+  backdrop-filter: blur(5px); /* Efecto "vidrio esmerilado" sobre el fondo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  animation: fadeIn 0.3s forwards;
+}
+
+/* El contenedor principal del modal, la tarjeta blanca */
+.modal-content {
+  background: white; /* Fondo blanco sólido para máxima legibilidad */
+  padding: 2.5rem;
+  border-radius: 20px; /* Mismo radio que tu .form-container */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2); /* Sombra más pronunciada */
+  text-align: center;
+  max-width: 480px;
+  width: 90%;
+  transform: translateY(20px); /* Empieza un poco abajo para la animación */
+  opacity: 0;
+  animation: slideUpFadeIn 0.4s 0.1s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+  font-family: var(--font-family-inter); /* Hereda tu fuente principal */
+}
+
+/* El título del modal: "¡Hecho compartido con éxito!" */
+.modal-content h2 {
+  font-family: var(--font-family-helvetica); /* Usa tu fuente de títulos */
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #333; /* Un color oscuro para el texto */
+  margin-top: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+/* El párrafo de texto secundario */
+.modal-content p {
+  font-size: 1rem;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+/* El icono de check verde */
+.success-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 1rem auto;
+}
+.success-icon svg {
+  width: 100%;
+  display: block;
+}
+.success-icon circle,
+.success-icon path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw 0.8s ease-in-out forwards;
+}
+.success-icon path {
+  animation-delay: 0.3s;
+}
+
+/* Contenedor de los botones */
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem; /* Espacio entre botones */
+  flex-wrap: wrap; /* Para que los botones se apilen en pantallas pequeñas */
+}
+
+/* Estilo base para los botones del modal, heredando tu .submit-button */
+.btn {
+  border: none;
+  padding: 0.8rem 1.5rem; /* Un poco más pequeños que el de submit */
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-family-helvetica);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* Botón primario (Ver el Hecho) */
+.btn-primary {
+  background-color: var(--ColorTerciario, #42386D); /* Usa tu color terciario, con un fallback */
+  color: var(--Blanco, #FFFFFF);
+}
+.btn-primary:hover {
+  background-color: rgba(66, 56, 109, 0.9); /* Aclara tu color de hover */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(66, 56, 109, 0.3);
+}
+
+/* Botón secundario (Crear otro Hecho) */
+.btn-secondary {
+  background-color: #f0f0f0;
+  color: #555;
+  border: 1px solid #ddd;
+}
+.btn-secondary:hover {
+  background-color: #e6e6e6;
+  border-color: #ccc;
+}
+/* ========================================= */
+/* == CSS PARA INPUTS DINÁMICOS DE CRITERIO == */
+/* ========================================= */
+
+.dynamic-inputs-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* Mismo espaciado que .coleccion-form */
+  margin-top: 1.5rem;
+  border-top: 1px solid #eee;
+  padding-top: 1.5rem;
+}
+
+.criterio-input-set {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.criterio-input-set .form-group {
+  margin-bottom: 0; /* Quitamos margen extra */
+}
+
+/* Título para el set de inputs, ej: "Configurar 'Filtrar por Fecha'" */
+.criterio-input-set-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #555;
+  font-family: var(--font-family-helvetica);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #ddd;
+}
+/* --- Animaciones --- */
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes slideUpFadeIn {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Animación para dibujar el icono de check */
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* Crear colección*/
+.dynamic-inputs-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+/* La tarjeta del criterio: imita el estilo "glass" de .form-container pero más sutil */
+.criterio-card {
+  background: rgba(255, 255, 255, 0.6); /* Un poco más transparente que el form */
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 15px; /* Coincide con .selection-section */
+  padding: 1.5rem;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.criterio-card:hover {
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* Encabezado de la tarjeta */
+.criterio-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  padding-bottom: 0.8rem;
+}
+
+/* Título del filtro activo */
+.criterio-card-title {
+  font-family: var(--font-family-helvetica);
+  font-weight: 600;
+  color: var(--ColorTerciario); /* Usamos tu color principal */
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Botón de eliminar tarjeta (Estilo acoplado a .tag-close pero más grande) */
+.btn-remove-card {
+  background: rgba(255, 0, 0, 0.1);
+  color: #d32f2f;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 16px;
+}
+
+.btn-remove-card:hover {
+  background: rgba(211, 47, 47, 0.2);
+  transform: scale(1.1);
+}
+
+/* Grid para los inputs dentro de la tarjeta (Responsive) */
+.criterio-card-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem; /* Mismo gap que tu .coleccion-form */
+}
+
+/* Ajuste fino para que los inputs llenen la tarjeta */
+.criterio-card-body .form-group {
+  width: 100%;
+}
+
+
+select option:disabled {
+  color: #a0a0a0;
+  font-style: italic;
+  background-color: #f5f5f5;
+}

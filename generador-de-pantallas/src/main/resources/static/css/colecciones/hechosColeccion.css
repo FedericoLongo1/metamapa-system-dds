@@ -1,0 +1,298 @@
+.main-content{
+  padding: 1rem 2rem;
+}
+
+.intro {
+  max-width: 900px;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.map-section {
+  display: flex;
+  gap: 1.5rem;
+}
+
+/* ======== Barra lateral de filtros ======== */
+.sidebar-filtros {
+  width: 280px;
+  background: rgba(245,245,245,1);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  font-family: var(--font-family-work-sans);
+  border-radius: 8px;
+}
+
+.sidebar-filtros label {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family-helvetica);
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: rgb(0, 0, 0);
+  gap: 0.6rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Inputs y selects */
+.sidebar-filtros select,
+.sidebar-filtros input[type="text"],
+.sidebar-filtros input[type="date"] {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #d0d0d0;
+  border-radius: 6px;
+  font-family: var(--font-family-helvetica);
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: rgb(0, 0, 0);
+  background-color: white;
+  transition: border-color 0.2s ease;
+  margin-bottom: 0.2rem;
+}
+
+.sidebar-filtros select:focus,
+.sidebar-filtros input[type="text"]:focus,
+.sidebar-filtros input[type="date"]:focus {
+  outline: none;
+  border-color: var(--ColorFeli2);
+}
+
+/* Placeholder styling */
+.sidebar-filtros input[type="text"]::placeholder {
+  font-family: var(--font-family-helvetica);
+  font-weight: 400;
+  color: var(--text-rgb-75-75-75);
+  opacity: 0.7;
+}
+
+/* Mensaje de error */
+.error-message {
+  display: none;
+  font-family: var(--font-family-helvetica);
+  font-size: 0.8rem;
+  color: #e74c3c;
+  margin-top: -0.5rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.error-message.visible {
+  display: block;
+}
+
+/* Input con error */
+.sidebar-filtros input.input-error {
+  border-color: #e74c3c !important;
+}
+
+/* ======== Toggle Switch ======== */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+  margin-left: auto;
+}
+
+.switch input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .3s;
+  border-radius: 20px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 14px;
+  width: 14px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .3s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: var(--ColorFeli2);
+}
+
+input:checked + .slider:before {
+  transform: translateX(20px);
+}
+
+/* Label especial para el switch */
+.sidebar-filtros label:has(.switch) {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ======== Botones de acción ======== */
+.filter-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  padding-top: 0.5rem;
+}
+
+.btn-aplicar,
+.btn-limpiar {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-family: var(--font-family-helvetica);
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  display: block;
+  width: 100%;
+}
+
+.btn-aplicar {
+  background-color: var(--ColorFeli2);
+  color: white;
+}
+
+.btn-aplicar:hover {
+  background-color: var(--ColorFeli1);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-aplicar:active {
+  transform: translateY(0);
+}
+
+.btn-limpiar {
+  background-color: white;
+  color: var(--text-rgb-75-75-75);
+  border: 1px solid #d0d0d0;
+}
+
+.btn-limpiar:hover {
+  background-color: #f8f8f8;
+  border-color: #b0b0b0;
+  color: rgb(0, 0, 0);
+}
+
+/* ======== Mapa ======== */
+#map {
+  flex: 1;
+  height: 600px;
+  border-radius: 8px;
+}
+
+/* ======== Popup card styling ======== */
+.popup-card {
+  width: 280px;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  font-family: var(--font-family-helvetica);
+}
+
+.popup-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  display: block;
+}
+
+.popup-card-content {
+  padding: 12px 16px 16px;
+}
+
+.popup-card .date {
+  font-family: var(--font-family-helvetica-light);
+  font-size: 12px;
+  color: rgb(0, 0, 0);
+  margin-bottom: 4px;
+}
+
+.popup-card h4 {
+  font-family: var(--font-family-helvetica);
+  font-weight: bold;
+  font-size: 16px;
+  color: black;
+  margin: 0 0 4px 0;
+  line-height: 1.3;
+  transition: text-decoration 0.2s ease;
+}
+
+.popup-card h4:hover {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.popup-card .category {
+  font-family: var(--font-family-helvetica);
+  font-size: 14px;
+  color: var(--text-rgb-75-75-75);
+  margin: 0;
+}
+
+/* Custom Leaflet popup styling */
+.leaflet-popup {
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  line-height: 1;
+}
+
+.leaflet-popup-tip {
+  display: none !important;
+}
+
+/* ======== Sección intro ======== */
+.intro {
+  max-width: 900px;
+  margin: 1.5rem 2rem 2rem;
+  text-align: left;
+  padding: 0;
+}
+
+.intro-titulo {
+  font-family: 'Helvetica', sans-serif;
+  font-weight: bold;
+  font-size: 2.4rem;
+  color: rgb(0, 0, 0);
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.intro-descripcion {
+  font-family: 'Helvetica', sans-serif;
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--text-rgb-75-75-75);
+  line-height: 1.5;
+  max-width: 700px;
+}

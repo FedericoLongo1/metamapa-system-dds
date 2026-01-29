@@ -1,0 +1,73 @@
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base ::html}">
+<link rel="stylesheet" th:href="@{/css/colecciones/colecciones.css}" th:fragment="cssParticular"/>
+<!-- CONTENIDO CENTRAL -->
+<main th:fragment="contenido" class="main-content">
+  <div class="cards-container">
+      <div class="header-actions">
+        <a th:href="@{/crearColeccion}" class="btn-crear-coleccion">
+          <i class="fa-solid fa-plus"></i>
+          Crear Colección
+        </a>
+      </div>
+    <div class="cards-grid">
+      <!-- Iteramos sobre la lista de colecciones -->
+      <div class="disaster-card" th:each="coleccion : ${colecciones}">
+        <a th:href="@{'/coleccion/' + ${coleccion.handle}}" class="card-link">
+          <div class="card-image"
+               th:style="${coleccion.portada != null} ?
+                'background-image: url(' + ${agregador} + '/public/imagenColeccion/' + ${coleccion.portada} + ')' :
+                'background-image: url(/images/imagen_default_colecciones.png)'">
+          </div>
+
+          <div class="card-overlay">
+              <h3 class="card-title" th:text="${coleccion.titulo}">Título</h3>
+              <p class="card-description" th:text="${coleccion.descripcion}">Descripción</p>
+            </div>
+        </a>
+        <a th:href="@{'/editarColeccion/' + ${coleccion.handle}}" class="edit-btn" title="Editar colección">
+          <i class="fa-solid fa-pencil"></i>
+        </a>
+      </div>
+    </div>
+    <!-- Paginación (puede quedar estática o hacerse dinámica) -->
+    <nav class="pagination" aria-label="Paginación">
+      <th:block th:unless="${pagina.number == 0}">
+        <a class="page-btn" th:href="@{'/coleccion'(page=${pagina.number - 1}, size=${pagina.size})}"
+           aria-label="Anterior">
+          <i class="fa-solid fa-chevron-left"></i>
+        </a>
+      </th:block>
+      <th:block th:if="${pagina.number >= 2}">
+        <a class="page-dot"
+           th:href="@{'/coleccion'(page=0, size=${pagina.size})}">
+          1
+        </a>
+        <span class="page-dot">...</span>
+      </th:block>
+      <th:block th:each="i : ${#numbers.sequence(-1, 1)}">
+        <a class="page-dot" th:if="${pagina.number + i >= 0 && pagina.number + i <= pagina.totalPages - 1}"
+           th:href="@{'/coleccion'(page=${pagina.number + i}, size=${pagina.size})}"
+           th:classappend="${i == 0} ? ' is-active'">
+          <span th:text="${pagina.number + i + 1}">1</span>
+        </a>
+      </th:block>
+      <th:block th:if="${pagina.number <= pagina.totalPages - 3}">
+        <span class="page-dot">...</span>
+        <a class="page-dot"
+           th:href="@{'/coleccion'(page=${pagina.totalPages - 1}, size=${pagina.size})}"
+           th:text="${pagina.totalPages}">
+          1
+        </a>
+      </th:block>
+      <th:block th:unless="${pagina.number + 1 == pagina.totalPages}">
+        <a class="page-btn" th:href="@{'/coleccion'(page=${pagina.number + 1}, size=${pagina.size})}"
+           aria-label="Siguiente">
+          <i class="fa-solid fa-chevron-right"></i>
+        </a>
+      </th:block>
+    </nav>
+  </div>
+</main>
+<th:block th:fragment="scripts">
+</th:block>
+</html>

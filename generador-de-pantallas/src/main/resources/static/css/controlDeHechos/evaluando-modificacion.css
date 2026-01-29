@@ -1,0 +1,62 @@
+/* ====== CONTENEDOR PRINCIPAL ====== */
+.evaluacion-container{max-width:1200px;margin:2rem auto;padding:1rem}
+.main-title{font-family:var(--font-family-inter);font-size:2rem;font-weight:700;margin-bottom:2rem;text-align:center}
+
+/* ====== COMPARACIÓN ====== */
+.comparacion-wrapper{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;align-items:stretch}
+.info-card{flex:1 1 45%;background:var(--Blanco);border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column}
+.card-header{background:var(--ColorFeli1);color:var(--Blanco);padding:.8rem 1rem;font-size:1.1rem;font-weight:600}
+.card-body{padding:1rem 1.2rem;display:flex;flex-direction:column;gap:.6rem}
+.card-title{font-size:1.3rem;margin:0 0 .5rem 0;font-weight:700;color:var(--ColorTerciario)}
+
+.detail-item{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.95rem}
+.detail-item strong{font-weight:600;color:var(--text-rgb-75-75-75)}
+.detail-item span{color:#333}
+.detail-item ul{margin:.5rem 0 0 1.2rem;padding:0}
+.detail-item ul li{list-style:disc}
+.detail-item ul li a{color:var(--ColorFeli2);text-decoration:none}
+.detail-item ul li a:hover{text-decoration:underline}
+
+/* Texto resaltado */
+/* Evita que el resaltado en headings ocupe toda la fila */
+.card-title.highlight,
+.card-body h1.highlight,
+.card-body h2.highlight,
+.card-body h3.highlight {
+  display: inline;
+  width: auto;
+  background-color: rgba(33, 233, 255, 0.2);
+  padding: 0.1rem 0.2rem;
+  border-radius: 4px;
+}
+
+/* Mantén el caso normal cuando el highlight está dentro de un span */
+.card-title .highlight { display: inline; }
+
+/* Limitar el resaltado al texto dentro de las tarjetas */
+.card-body .highlight,
+.card-body mark {
+  display: inline !important;
+  width: auto !important;
+  padding: 0.1rem 0.2rem;
+  border-radius: 4px;
+  background-color: rgba(33, 233, 255, 0.2);
+}
+
+
+
+/* ====== SUGERENCIAS ====== */
+.sugerencias-section{margin-top:2rem}
+.sugerencias-section h2{font-family:var(--font-family-inter);font-size:1.3rem;font-weight:600;margin-bottom:1rem}
+.sugerencias-section .opcional{font-size:.9rem;font-weight:400;color:#777}
+.sugerencias-form{display:flex;flex-direction:column;gap:1rem}
+.sugerencias-form input{width:100%;box-sizing:border-box;padding:.8rem 1rem;border-radius:8px;border:1px solid #ccc;font-family:var(--font-family-inter);font-size:1rem;transition:border .3s ease}
+.sugerencias-form input:focus{border-color:var(--ColorFeli2);outline:none}
+
+/* ====== BOTONES ====== */
+.action-buttons{display:flex;justify-content:center;gap:1.5rem;margin-top:2rem}
+.btn{padding:.8rem 1.8rem;border-radius:8px;font-family:var(--font-family-inter);font-weight:600;font-size:1rem;border:none;cursor:pointer;transition:background .3s ease}
+.btn-rechazar{background:var(--ColorSecundario);color:var(--Blanco)}
+.btn-rechazar:hover{background:#b73737}
+.btn-aceptar{background:var(--ColorTerciario);color:var(--Blanco)}
+.btn-aceptar:hover{background:var(--ColorFeli2)}

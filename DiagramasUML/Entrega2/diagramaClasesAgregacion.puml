@@ -1,0 +1,144 @@
+@startuml
+left to right direction
+skinparam linetype ortho
+
+' ====== CLASES ======
+
+class SolicitudDeEliminacion {
+  -idSolicitud: Integer
+  -estadoActual: EstadoSolicitud
+  -historial: List<EstadoSolicitud>
+  -motivo: Motivo
+  -hecho: Hecho
+  -solicitante: (Integer: id_Usuario)
+  +aceptarSolicitud(Integer: id_Usuario): void
+  +rechazarSolicitud(Integer: id_Usuario): void
+  +esAdecuadamenteFundada(String motivo):void
+}
+
+class Motivo{
+-motivo: String
+}
+
+class EstadoSolicitud {
+  -estado: SolicitudEstado
+  -fecha: LocalDateTime
+  -modificadoPor: (Integer: id_Usuario)
+}
+
+class Hecho {
+  -id: Integer
+  -titulo: String
+  -descripcion: String
+  -categoria: String
+  -lugarDelAcontecimiento: Lugar
+  -fechaDelAcontecimiento: LocalDate
+  -fechaDeCarga: LocalDate
+  -fuente: Fuente
+  -contenidoMultimedia: List<Multimedia>
+  -etiquetas: Set<String>
+  -vigente: Boolean
+}
+
+class Coordenada{
+  -latitud: Double
+  -longitud: Double
+}
+
+class Lugar {
+  -coordenada: Coordenada
+  -pais: String
+  -barrio: String
+}
+
+
+class Categoria {
+  -nombre: String
+}
+
+class Multimedia {
+  -path: String
+}
+
+
+interface Filtro {
+  +filtrar(ValueObjectHecho hecho): Boolean
+}
+
+class ImplementacionFiltro {
+  -hechoBase: ValueObjectHecho
+  +filtrar(hecho: ValueObjectHecho): Boolean
+  +compararCon(hecho: ValueObjectHecho): Boolean
+  +compararTitulo(hecho: ValueObjectHecho): Boolean
+  +compararDescripcion(hecho: ValueObjectHecho): Boolean
+  +compararCategoria(hecho: ValueObjectHecho): Boolean
+  +compararFecha(hecho: ValueObjectHecho): Boolean
+}
+
+
+interface Criterio {
+  +cumpleCriterio(Hecho hecho): boolean
+}
+
+class Coleccion {
+  -handle: String
+  -titulo: String
+  -descripcion: String
+  -criterioDePertenencia: Criterio
+  -hechos: List<Hecho>
+  +agregarHechosDesdeFuente(): void
+  +agregarHecho(hecho:Hecho): void
+  +eliminarHechos(hecho:Hecho): void
+}
+
+
+enum Estados_Posibles {
+  ACEPTADA
+  PENDIENTE
+  RECHAZADA
+}
+
+abstract Fuente {
+- url: String
+- tipo: TipoFuente
++ getURL()
+}
+
+class FuenteEstatica{
+-archivos: List<String>
+}
+
+enum TipoFuente {
+  ESTATICA
+  DINAMICA
+  PROXY
+}
+
+' ====== RELACIONES ======
+
+
+SolicitudDeEliminacion --> Hecho
+Motivo <-- SolicitudDeEliminacion
+
+EstadoSolicitud --> SolicitudDeEliminacion
+EstadoSolicitud --> Estados_Posibles
+
+Lugar --> Coordenada
+
+Hecho --> Lugar
+Hecho --> Categoria
+Hecho -left-> "0..*" Multimedia
+Hecho --> Fuente
+
+Filtro <|-- ImplementacionFiltro
+
+Coleccion --> "0..*" Hecho
+Coleccion --> Filtro
+Coleccion --> Criterio
+
+Fuente <|.. FuenteEstatica
+Fuente <|.. FuenteDinamica
+Fuente <|.. FuenteProxy
+Fuente --> TipoFuente
+
+@enduml

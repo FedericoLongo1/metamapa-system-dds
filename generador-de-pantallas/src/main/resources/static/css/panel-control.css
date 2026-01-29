@@ -1,0 +1,292 @@
+
+.panel-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+.panel-title {
+    font-family: var(--font-family-inter);
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* ===== GRID DE BOTONES ===== */
+.panel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* ===== TARJETAS DE BOTONES ===== */
+.panel-card {
+    background: var(--Blanco);
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.panel-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.card-title {
+    font-family: var(--font-family-inter);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    color: var(--text-rgb-75-75-75);
+}
+
+/* ===== BOTONES ===== */
+.card-button {
+    display: inline-block;
+    padding: 0.7rem 1.5rem;
+    background: var(--ColorTerciario);
+    color: var(--Blanco);
+    font-family: var(--font-family-inter);
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.card-button:hover {
+    background: var(--ColorFeli2);
+}
+
+/* El botón de descarga debe ser deshabilitado visualmente */
+.card-button.disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+
+/* ======================================================= */
+/* ====== NUEVOS ESTILOS PARA LA SECCIÓN ESTADÍSTICAS ====== */
+/* ======================================================= */
+
+.stats-separator {
+    border: none;
+    border-top: 2px solid var(--ColorPrimario); /* Línea de color principal */
+    margin: 3rem 0;
+    opacity: 0.2;
+}
+
+.stats-separator-light {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 1.5rem 0;
+}
+
+.stats-title {
+    font-family: var(--font-family-inter);
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--ColorPrimario);
+}
+
+.stats-subtitle {
+    font-family: var(--font-family-inter);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #444;
+    text-align: center;
+}
+.geo-subtitle {
+    margin-top: 2rem;
+}
+
+/* --- GRID DE CONTADORES (Métricas Clave) --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-card {
+    background: var(--Blanco);
+    border-radius: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    padding: 1rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-left: 5px solid var(--ColorTerciario);
+}
+
+.stat-value {
+    font-family: var(--font-family-inter);
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.1rem;
+    color: var(--ColorPrimario);
+}
+
+.stat-label {
+    font-family: var(--font-family-inter);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-rgb-75-75-75);
+    line-height: 1.2;
+}
+
+/* Colores de Alerta */
+.stat-attention { border-left-color: #FFC107; } /* Amarillo: Pendientes */
+.stat-attention .stat-value { color: #FFC107; }
+
+.stat-warning { border-left-color: #FD7E14; } /* Naranja: Modificaciones */
+.stat-warning .stat-value { color: #FD7E14; }
+
+/* --- GRID DE ESTADÍSTICAS DETALLADAS --- */
+
+/* Diseño de dos columnas para TOP Categoría/Spam y Hora Top */
+.detailed-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Diseño de tres columnas para Geográficas */
+.geo-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* --- Estilos de Paneles de Listas (Hora, Provincia) --- */
+.stat-panel {
+    background: var(--Blanco);
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    padding: 1rem 1.5rem;
+    height: 100%; /* Asegura que se estire en el grid */
+    display: flex;
+    flex-direction: column;
+}
+.card-title-detailed {
+    font-family: var(--font-family-inter);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ColorPrimario);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+/* --- Listas de Estadísticas (Top) --- */
+.stat-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+    flex-grow: 1; /* Permite que la lista ocupe el espacio restante */
+}
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0;
+    font-size: 0.95rem;
+    border-bottom: 1px dashed #f0f0f0;
+}
+.stat-item:last-child {
+    border-bottom: none;
+}
+.stat-item-label {
+    font-weight: 500;
+    color: #4a4a4a;
+    max-width: 60%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.stat-item-value {
+    font-weight: 600;
+    color: var(--ColorTerciario);
+}
+.stat-item.no-data {
+    justify-content: center;
+    color: #999;
+}
+
+/* --- Tarjetas de Categoria Top y Spam --- */
+.stat-card-large {
+    background: var(--Blanco);
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    border-left: 5px solid var(--ColorTerciario);
+}
+
+.top-stat-cat {
+    border-left-color: var(--ColorPrimario);
+}
+.top-stat-content, .spam-content {
+    text-align: center;
+    padding: 0.5rem 0;
+}
+.top-stat-value {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--ColorPrimario);
+}
+.top-stat-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    margin-top: -0.5rem;
+}
+
+/* --- Estilo Específico de Spam --- */
+.stat-spam {
+    border-left-color: #DC3545; /* Rojo */
+}
+.spam-content p {
+    margin: 0.2rem 0;
+    font-size: 1rem;
+}
+.spam-percent {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #DC3545;
+    margin-top: 0.5rem;
+}
+
+/* --- Estilo Panel de Descarga --- */
+.panel-download {
+    text-align: center;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 2rem;
+}
+.panel-download p {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+/* Media Queries para Responsividad */
+@media (max-width: 768px) {
+    .detailed-stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .panel-download {
+        margin-top: 1.5rem;
+    }
+}

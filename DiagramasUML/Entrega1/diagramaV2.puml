@@ -1,0 +1,119 @@
+@startuml
+left to right direction
+class Hecho {
+  -titulo: String
+  -descripcion: String
+  -categoria: Categoria
+  -lugarDelAcontecimiento: Lugar
+  -fechaDelAcontecimiento: LocalDate
+  -fechaDeCarga: LocalDate
+  -origen: String
+  -tipoFuente: Fuente
+  -contenidoMultimedia: List<Multimedia>
+  -etiqueta: ar.edu.utn.frba.dds.models.entities.Info.Etiqueta
+  -vigente: Boolean
+}
+
+class Administrador {
+  -nombre: String
+}
+class Visualizador {
+  -usuario: String
+  -contrasenia: String
+}
+
+class Contribuyente {
+  -nombre: String
+  -apellido: String
+  -edad: Integer
+  -hechos: List<Solicitud>
+}
+
+class Coleccion {
+  -titulo: String
+  -descripcion: String
+  -criterioDePertenencia: CriterioPertenencia
+  -hechos: List<Hecho>
+  -fuenteVinculada: FuenteEstatica
+  +agregaHechos(hecho: Hecho): void
+}
+
+class FuenteEstatica {
+  -path: String
+}
+
+interface CriterioPertenencia {
+  +evaluarHecho(hecho: Hecho, coleccion: Coleccion): Boolean
+}
+
+interface ar.edu.utn.frba.dds.models.entities.Info.Etiqueta{}
+interface Fuente {}
+
+class Categoria {
+  -nombre: String
+}
+
+interface Multimedia {
+}
+
+class Lugar {
+  -latitud: Double
+  -longitud: Double
+}
+
+class Solicitud {
+  -estadoActual: EstadoSolicitud
+  -historial: List<EstadoSolicitud>
+  -motivo: String
+  -hecho: Hecho
+
+  +cambiarEstadoSolicitud(estado: Estados_Posibles,administrador: Administrador): void
+}
+
+class EstadoSolicitud {
+  -estado: SolicitudEstado
+  -fecha: LocalDate
+  -hora: LocalTime
+  -modificadoPor: Administrador
+}
+
+enum Estados_Posibles {
+  ACEPTADA
+  PENDIENTE
+  RECHAZADA
+}
+
+
+
+Contribuyente --> "0..*" Solicitud
+
+Contribuyente --|>Visualizador
+
+Lugar <--Hecho
+
+Hecho --> Categoria
+Hecho --> "0..*" Multimedia
+Hecho --> Fuente
+Hecho --> ar.edu.utn.frba.dds.models.entities.Info.Etiqueta
+
+Administrador --> Coleccion
+Administrador --> Solicitud
+Administrador --> Estados_Posibles
+
+Coleccion --> "0..*" Hecho
+Coleccion --> CriterioPertenencia
+Coleccion --> Fuente
+
+
+EstadoSolicitud --> Solicitud
+Solicitud --> Hecho
+
+EstadoSolicitud --> Estados_Posibles
+EstadoSolicitud --> Administrador
+
+Fuente <|.. FuenteEstatica
+Fuente <|.. FuenteDinamica
+Fuente <|.. FuenteProxy
+
+
+@enduml

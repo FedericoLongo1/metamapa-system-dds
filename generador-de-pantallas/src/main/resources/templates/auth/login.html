@@ -1,0 +1,77 @@
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout/base ::html}">
+
+<th:block th:fragment="cssParticular">
+  <link href="https://fonts.googleapis.com/css?family=Inter&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/auth/login.css}" />
+</th:block>
+
+   <!-- CONTENIDO CENTRAL -->
+  <main th:fragment="contenido" >
+    <section class="login-section">
+      <h1 style="margin-bottom: 0.5rem; margin-top: 0.5rem">Iniciar sesión</h1>
+      <p class="subtitle">Bienvenido de nuevo</p>
+
+      <form th:action="@{/login}" class="login-form" th:method="post">
+        <input type="email" name="email" placeholder="Email" required>
+
+        <div class="password-wrapper">
+          <input type="password" id="password" name="password" placeholder="Contraseña" required>
+          <i class="fa-regular fa-eye"></i>
+        </div>
+
+        <div class="checkbox-wrapper">
+          <input type="checkbox" id="recordarme">
+          <label for="recordarme">Recordarme</label>
+        </div>
+
+        <button type="submit" class="btn-login">Iniciar sesión</button>
+
+        <div class="divider">
+          <hr>
+          <span>O</span>
+          <hr>
+        </div>
+
+        <a th:href="@{/oauth2/authorization/google}" class="btn-sso google-btn">
+          <i class="fab fa-google"></i>
+          Iniciar sesión con Google
+        </a>
+
+
+        <p class="signup-link">
+          ¿Aún no tenés cuenta?
+          <br>
+          <a th:href="@{/register}" class="signup-link-btn">Registrate acá</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+<th:block th:fragment="scripts">
+
+  <script>
+  let password = document.getElementById("password");
+  const togglePasswordIcons = document.querySelectorAll(".fa-eye");
+
+  togglePasswordIcons.forEach(icon => {
+    icon.addEventListener('click', function(event) {
+
+      const passwordInput = event.target.previousElementSibling;
+
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        event.target.classList.remove('fa-eye');
+        event.target.classList.add('fa-eye-slash');
+      } else {
+        passwordInput.type = 'password';
+        event.target.classList.remove('fa-eye-slash');
+        event.target.classList.add('fa-eye');
+      }
+    });
+  });
+  </script>
+
+</th:block>
+
+</html>
+

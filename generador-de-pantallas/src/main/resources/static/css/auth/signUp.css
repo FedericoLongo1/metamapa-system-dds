@@ -1,0 +1,154 @@
+/* Sección Registro */
+.register-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 2rem auto 4rem auto;
+  font-family: var(--font-family-inter);
+}
+
+.register-section h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.register-section .subtitle {
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+
+.register-form {
+  background-color: rgba(230, 230, 230, 0.6);
+  padding: 2rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 320px;
+}
+
+.register-form input {
+  padding: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.password-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding-right: 0.5rem;
+  background-color: var(--Blanco); /* dejar transparente para que tome el fondo del input */
+}
+
+.password-wrapper input {
+  border: none;
+  flex: 1;
+  padding: 0.8rem;
+  font-size: 1rem;
+  background-color: var(--Blanco); /* hereda el fondo de .register-form o input normal */
+}
+
+.password-wrapper i {
+  cursor: pointer;
+  color: #777;
+  background-color: transparent; /* que el ícono no tenga fondo gris */
+  padding: 0 0.3rem;
+}
+
+
+.terms {
+  margin: .7rem 0;
+  font-size: 0.95rem;
+  color: #333;
+  text-align: left;
+}
+
+.btn-register {
+  background-color: var(--ColorTerciario);
+  color: white;
+  border: none;
+  padding: 0.8rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn-register:hover {
+  background-color: #2e285e;
+}
+
+.login-link {
+  text-align: center;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  color: #333;
+}
+
+.login-link-btn {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-size: 1rem;
+  color: var(--ColorTerciario); /* color del enlace */
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-link-btn:hover {
+  text-decoration: underline; /* subraya al pasar el mouse */
+}
+
+.register-form input,
+.register-form .password-wrapper input {
+  box-sizing: content-box; /* vuelve al cálculo original de la maqueta */
+}
+
+/* Boton SSO*/
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #888;
+  margin: 1rem 0;
+}
+
+.divider hr {
+  flex-grow: 1;
+  border: 0;
+  border-top: 1px solid #ddd;
+}
+
+.divider span {
+  padding: 0 1rem;
+}
+
+.btn-sso {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-sso:hover {
+  background-color: #f0f0f0;
+}
+
+.google-btn {
+  background-color: white;
+  color: #757575;
+}
+
+.google-btn i {
+  color: #4285F4;
+}

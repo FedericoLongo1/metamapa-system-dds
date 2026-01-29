@@ -1,0 +1,37 @@
+@startuml
+
+' ====== CLASES ======
+
+class Hecho {
+  -titulo: String
+  -descripcion: String
+  -categoria: String
+  -latitud: Double
+  -longitud: Double
+  -fechaDelAcontecimiento: LocalDate
+  -fechaDeCarga: LocalDate
+  -fechaDeModificacion: LocalDateTime
+  -vigente: Boolean
+  -archivo: Archivo
+}
+
+Interface Archivo{
++leerArchivo():List<Hecho>
+}
+
+class CSVAdapter {
+  +estructura: List<String>
+  +read(path: String): List<Map<String,String>>
+}
+
+class CargaCSV {
+  +readDataLineByLine(file: String, parametros: String[] ): List<Map<String,String>>
+}
+
+' ====== RELACIONES ======
+
+Archivo <---Hecho
+CSVAdapter --|> Archivo
+CargaCSV <-- CSVAdapter
+
+@enduml
